@@ -140,6 +140,16 @@
   .tab.on{color:var(--green);font-weight:700}
   .tab.on::after{content:"";position:absolute;inset-inline:12px;inset-block-end:-1px;height:2px;background:var(--gold);border-radius:2px}
   .tab:focus-visible,.nav-candle:focus-visible,.toc-item:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+  /* featured tab — the 9 chapters (filled gold pill) */
+  .tab.tab-feature{color:var(--night);background:var(--gold);font-weight:700;border-radius:999px;
+    padding-block:8px;margin-inline:8px;align-self:center;box-shadow:0 6px 16px -8px rgba(169,129,44,.7)}
+  .tab.tab-feature:hover{color:var(--night);filter:brightness(1.06)}
+  .tab.tab-feature.on{color:var(--night)}
+  .tab.tab-feature.on::after{display:none}
+  /* accent tab — the memorial wall (gold text + ✦) */
+  .tab.tab-accent{color:var(--gold-ink);font-weight:700}
+  .tab.tab-accent::before{content:"✦ ";font-size:.78em}
+  .tab.tab-accent:hover{color:var(--gold-ink);filter:brightness(1.08)}
 
   /* ---- a11y: skip link + route live region ---- */
   .skip-link{position:fixed;inset-block-start:8px;inset-inline-start:8px;z-index:200;background:var(--green);color:var(--green-ink);
@@ -163,6 +173,9 @@
     body.menu-open .tabs{max-height:80vh;box-shadow:0 24px 40px -24px rgba(20,23,16,.35)}
     .tab{padding:15px 22px;font-size:1.02rem;border-block-end:1px solid var(--line-2);flex:0 0 auto}
     .tab.on::after{inset-block-end:auto;inset-inline-start:0;inset-block:8px auto;inset-inline-end:auto;width:3px;height:auto;inset-block:12px 12px}
+    /* on mobile the nav is a vertical list — render the featured tab as a full-width gold row */
+    .tab.tab-feature{background:var(--gold);color:var(--night);border-radius:0;margin-inline:0;align-self:stretch}
+    .tab.tab-accent{background:rgba(169,129,44,.08)}
   }
 
   /* ============ page shell ============ */
@@ -327,9 +340,36 @@
     border-radius:100px;background:rgba(169,129,44,.06)}
   .soon-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:soonpulse 2.4s ease-in-out infinite}
   @keyframes soonpulse{0%,100%{opacity:.35}50%{opacity:1}}
+  a.ep{text-decoration:none;color:inherit;display:block}
+  .series-cta{text-align:center;margin-block-start:30px}
   @media(max-width:900px){.series-grid{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:560px){.series-grid{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:reduce){.ep,.ep:hover{transition:none;transform:none}.soon-pill .dot{animation:none}}
+
+  /* ============ chapters page: nine video chapters ============ */
+  .chapters{background:var(--paper-2)}
+  .ch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .ch{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+    transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease}
+  html.reveal-ready .ch.reveal{transition-delay:calc(var(--i)*55ms)}
+  .ch:hover{transform:translateY(-5px);border-color:rgba(169,129,44,.5);box-shadow:0 20px 46px -24px rgba(51,71,47,.55)}
+  .ch-poster{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;
+    background:linear-gradient(150deg,var(--green) 0%,var(--night-2) 100%)}
+  .ch-poster.film-poster{cursor:pointer}
+  .ch-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ch-poster .play{position:relative;z-index:2;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(228,206,147,.94);color:var(--night);box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .4s var(--ease)}
+  .ch-poster .play svg{width:26px;height:26px;margin-inline-start:3px}
+  .ch-poster.film-poster:hover .play{transform:scale(1.08)}
+  .ch-soon{flex-direction:column;gap:14px}
+  .ch-num{font-family:var(--serif);font-size:clamp(3.4rem,8vw,5rem);color:var(--gold-soft);opacity:.92;line-height:1}
+  .ch-body{padding:20px 22px 24px}
+  .ch-kicker{display:block;font-size:.72rem;font-weight:700;letter-spacing:.16em;color:var(--gold-ink);margin-block-end:8px}
+  .ch-title{font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--green);margin-block-end:8px}
+  .ch-sub{font-family:var(--serif);font-size:1.06rem;line-height:1.5;color:var(--ink)}
+  @media(max-width:900px){.ch-grid{grid-template-columns:repeat(2,1fr);gap:20px}}
+  @media(max-width:560px){.ch-grid{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){.ch,.ch:hover{transition:none;transform:none}}
 
   /* ============ elevation: premium image matting + play ring + cinematic dark ============ */
   .embed-frame,.film .frame,.vid .frame,.trait .media img,.gcard img{
@@ -737,6 +777,7 @@
   </div>
   <nav class="tabs" id="navTabs" aria-label="ניווט ראשי">
     <a class="tab" data-p="home" href="#/home">בית</a>
+    <a class="tab tab-feature" data-p="chapters" href="#/chapters">הפרקים</a>
     <a class="tab" data-p="life" href="#/life">חייו</a>
     <a class="tab" data-p="timeline" href="#/timeline">ציר זמן</a>
     <a class="tab" data-p="traits" href="#/traits">התכונות</a>
@@ -749,7 +790,7 @@
     <a class="tab" data-p="videos" href="#/videos">סרטים</a>
     <a class="tab" data-p="gallery" href="#/gallery">גלריה</a>
     <a class="tab" data-p="legacy" href="#/legacy">ממשיכים</a>
-    <a class="tab" data-p="wall" href="#/wall">קיר הזיכרון</a>
+    <a class="tab tab-accent" data-p="wall" href="#/wall">קיר הזיכרון</a>
   </nav>
 </header>
 <div class="route-live" id="routeLive" aria-live="polite" role="status"></div>
@@ -803,63 +844,64 @@
   <section class="band series">
     <div class="wrap">
       <div class="shead reveal"><span class="num">✦</span><h2>הסדרה · תשעה פרקים על מי שהוא היה</h2></div>
-      <p class="traits-intro reveal">תשעה פרקים קצרים, כל אחד על תכונה אחת — דרך רגע אמיתי מחייו של בניה. עולים בקרוב.</p>
+      <p class="traits-intro reveal">תשעה פרקים קצרים, כל אחד על תכונה אחת שאפיינה את בניה — דרך רגע אמיתי מחייו. עולים בקרוב.</p>
       <div class="series-grid reveal">
-        <article class="ep reveal" style="--i:0">
+        <a class="ep reveal" style="--i:0" href="#/chapters">
           <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">א</span></div>
-          <div class="ep-body"><span class="tname">פרק א · מנהיגות ואחריות</span>
-            <p class="tz">„איך שבניה נהרג — זה איך שהוא חי.”</p>
+          <div class="ep-body"><span class="tname">פרק א · מנהיגות</span>
+            <p class="tz">„כל עוד תושבי הצפון לא חוזרים — גם אני לא.”</p>
             <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
-        </article>
-        <article class="ep reveal" style="--i:1">
+        </a>
+        <a class="ep reveal" style="--i:1" href="#/chapters">
           <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">ב</span></div>
-          <div class="ep-body"><span class="tname">פרק ב · חברוּת ורעוּת</span>
+          <div class="ep-body"><span class="tname">פרק ב · חברוּת</span>
             <p class="tz">„הוא היה הראשון שדפק לי בדלת.”</p>
             <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
-        </article>
-        <article class="ep reveal" style="--i:2">
+        </a>
+        <a class="ep reveal" style="--i:2" href="#/chapters">
           <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">ג</span></div>
           <div class="ep-body"><span class="tname">פרק ג · ענווה</span>
             <p class="tz">„לא להסתנוור מהאורות.”</p>
             <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
-        </article>
-        <article class="ep reveal" style="--i:3">
+        </a>
+        <a class="ep reveal" style="--i:3" href="#/chapters">
           <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">ד</span></div>
           <div class="ep-body"><span class="tname">פרק ד · ניצול הזמן</span>
             <p class="tz">„עושים משהו — עושים עד הסוף.”</p>
             <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
-        </article>
-        <article class="ep reveal" style="--i:4">
+        </a>
+        <a class="ep reveal" style="--i:4" href="#/chapters">
           <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">ה</span></div>
-          <div class="ep-body"><span class="tname">פרק ה · אמת ודבקוּת</span>
-            <p class="tz">„לפעמים הכל — זה הכל.”</p>
-            <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
-        </article>
-        <article class="ep reveal" style="--i:5">
-          <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">ו</span></div>
-          <div class="ep-body"><span class="tname">פרק ו · התנדבות ועשייה</span>
+          <div class="ep-body"><span class="tname">פרק ה · התנדבות</span>
             <p class="tz">„זה לא פחות חשוב.”</p>
             <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
-        </article>
-        <article class="ep reveal" style="--i:6">
+        </a>
+        <a class="ep reveal" style="--i:5" href="#/chapters">
+          <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">ו</span></div>
+          <div class="ep-body"><span class="tname">פרק ו · דבקוּת במטרה</span>
+            <p class="tz">„לפעמים הכל — זה הכל.”</p>
+            <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
+        </a>
+        <a class="ep reveal" style="--i:6" href="#/chapters">
           <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">ז</span></div>
           <div class="ep-body"><span class="tname">פרק ז · משפחה</span>
             <p class="tz">„לכי לישון, אני אהיה עם הילדים.”</p>
             <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
-        </article>
-        <article class="ep reveal" style="--i:7">
+        </a>
+        <a class="ep reveal" style="--i:7" href="#/chapters">
           <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">ח</span></div>
           <div class="ep-body"><span class="tname">פרק ח · עם ישראל</span>
             <p class="tz">„להיות עם כל עם ישראל.”</p>
             <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
-        </article>
-        <article class="ep reveal" style="--i:8">
+        </a>
+        <a class="ep reveal" style="--i:8" href="#/chapters">
           <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">ט</span></div>
-          <div class="ep-body"><span class="tname">פרק ט · שמחת חיים</span>
-            <p class="tz">„קודם כול — הוא חי. בשמחה.”</p>
+          <div class="ep-body"><span class="tname">פרק ט · המשכיוּת</span>
+            <p class="tz">„החיים האלה — הם אני.”</p>
             <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
-        </article>
+        </a>
       </div>
+      <div class="series-cta reveal"><a class="wall-cta-btn" href="#/chapters">לכל תשעת הפרקים ←</a></div>
     </div>
   </section>
   <section class="band voice">
@@ -930,6 +972,118 @@
         <button type="button" class="share-btn" data-share="copy" aria-label="העתקת קישור לאתר">העתקת קישור</button>
       </div>
       <p class="sig">משפחת ריין · קרני שומרון</p>
+    </div>
+  </section>
+</section>
+
+
+<section class="page" id="page-chapters">
+  <section class="band phead">
+    <div class="wrap reveal"><span class="kicker">תשעה פרקים · מי שהוא היה</span><h1>הפרקים</h1><p>תשעה סרטונים קצרים — כל אחד על תכונה אחת שאפיינה את בניה, דרך רגע אמיתי מחייו. עולים בקרוב, פרק אחר פרק.</p></div>
+  </section>
+  <section class="band chapters">
+    <div class="wrap">
+      <div class="ch-grid">
+    <article class="ch reveal" style="--i:0">
+      <div class="ch-poster ch-soon">
+        <span class="ch-num">א</span>
+        <span class="soon-pill"><span class="dot"></span>בקרוב יעלה</span>
+      </div>
+      <div class="ch-body">
+        <span class="ch-kicker">פרק א</span>
+        <h3 class="ch-title">מנהיגות</h3>
+        <p class="ch-sub">„כל עוד תושבי הצפון לא חוזרים — גם אני לא.”</p>
+      </div>
+    </article>
+    <article class="ch reveal" style="--i:1">
+      <div class="ch-poster ch-soon">
+        <span class="ch-num">ב</span>
+        <span class="soon-pill"><span class="dot"></span>בקרוב יעלה</span>
+      </div>
+      <div class="ch-body">
+        <span class="ch-kicker">פרק ב</span>
+        <h3 class="ch-title">חברוּת</h3>
+        <p class="ch-sub">„הוא היה הראשון שדפק לי בדלת.”</p>
+      </div>
+    </article>
+    <article class="ch reveal" style="--i:2">
+      <div class="ch-poster ch-soon">
+        <span class="ch-num">ג</span>
+        <span class="soon-pill"><span class="dot"></span>בקרוב יעלה</span>
+      </div>
+      <div class="ch-body">
+        <span class="ch-kicker">פרק ג</span>
+        <h3 class="ch-title">ענווה</h3>
+        <p class="ch-sub">„לא להסתנוור מהאורות.”</p>
+      </div>
+    </article>
+    <article class="ch reveal" style="--i:3">
+      <div class="ch-poster ch-soon">
+        <span class="ch-num">ד</span>
+        <span class="soon-pill"><span class="dot"></span>בקרוב יעלה</span>
+      </div>
+      <div class="ch-body">
+        <span class="ch-kicker">פרק ד</span>
+        <h3 class="ch-title">ניצול הזמן</h3>
+        <p class="ch-sub">„עושים משהו — עושים עד הסוף.”</p>
+      </div>
+    </article>
+    <article class="ch reveal" style="--i:4">
+      <div class="ch-poster ch-soon">
+        <span class="ch-num">ה</span>
+        <span class="soon-pill"><span class="dot"></span>בקרוב יעלה</span>
+      </div>
+      <div class="ch-body">
+        <span class="ch-kicker">פרק ה</span>
+        <h3 class="ch-title">התנדבות</h3>
+        <p class="ch-sub">„זה לא פחות חשוב.”</p>
+      </div>
+    </article>
+    <article class="ch reveal" style="--i:5">
+      <div class="ch-poster ch-soon">
+        <span class="ch-num">ו</span>
+        <span class="soon-pill"><span class="dot"></span>בקרוב יעלה</span>
+      </div>
+      <div class="ch-body">
+        <span class="ch-kicker">פרק ו</span>
+        <h3 class="ch-title">דבקוּת במטרה</h3>
+        <p class="ch-sub">„לפעמים הכל — זה הכל.”</p>
+      </div>
+    </article>
+    <article class="ch reveal" style="--i:6">
+      <div class="ch-poster ch-soon">
+        <span class="ch-num">ז</span>
+        <span class="soon-pill"><span class="dot"></span>בקרוב יעלה</span>
+      </div>
+      <div class="ch-body">
+        <span class="ch-kicker">פרק ז</span>
+        <h3 class="ch-title">משפחה</h3>
+        <p class="ch-sub">„לכי לישון, אני אהיה עם הילדים.”</p>
+      </div>
+    </article>
+    <article class="ch reveal" style="--i:7">
+      <div class="ch-poster ch-soon">
+        <span class="ch-num">ח</span>
+        <span class="soon-pill"><span class="dot"></span>בקרוב יעלה</span>
+      </div>
+      <div class="ch-body">
+        <span class="ch-kicker">פרק ח</span>
+        <h3 class="ch-title">עם ישראל</h3>
+        <p class="ch-sub">„להיות עם כל עם ישראל.”</p>
+      </div>
+    </article>
+    <article class="ch reveal" style="--i:8">
+      <div class="ch-poster ch-soon">
+        <span class="ch-num">ט</span>
+        <span class="soon-pill"><span class="dot"></span>בקרוב יעלה</span>
+      </div>
+      <div class="ch-body">
+        <span class="ch-kicker">פרק ט</span>
+        <h3 class="ch-title">המשכיוּת</h3>
+        <p class="ch-sub">„החיים האלה — הם אני.”</p>
+      </div>
+    </article>
+      </div>
     </div>
   </section>
 </section>
