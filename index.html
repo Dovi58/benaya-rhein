@@ -341,6 +341,13 @@
   .soon-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:soonpulse 2.4s ease-in-out infinite}
   @keyframes soonpulse{0%,100%{opacity:.35}50%{opacity:1}}
   a.ep{text-decoration:none;color:inherit;display:block}
+  .ep .poster.film-poster{cursor:pointer}
+  .ep .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ep .poster .play{position:relative;z-index:2;width:56px;height:56px;border-radius:50%;
+    display:grid;place-items:center;background:rgba(251,247,238,.92);color:var(--green);
+    box-shadow:0 8px 26px rgba(0,0,0,.3);transition:transform .4s var(--ease)}
+  .ep .poster .play svg{width:24px;height:24px;margin-inline-start:3px}
+  .ep .poster.film-poster:hover .play{transform:scale(1.08)}
   .series-cta{text-align:center;margin-block-start:30px}
   @media(max-width:900px){.series-grid{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:560px){.series-grid{grid-template-columns:1fr}}
@@ -846,54 +853,70 @@
       <div class="shead reveal"><span class="num">✦</span><h2>הסדרה · תשעה פרקים על מי שהוא היה</h2></div>
       <p class="traits-intro reveal">תשעה פרקים קצרים, כל אחד על תכונה אחת שאפיינה את בניה — דרך רגע אמיתי מחייו. עולים בקרוב.</p>
       <div class="series-grid reveal">
-        <a class="ep reveal" style="--i:0" href="#/chapters">
-          <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">א</span></div>
+        <article class="ep reveal" style="--i:0">
+          <div class="poster film-poster" data-yt="nEMCU3u01vc" role="button" tabindex="0" aria-label="נגן את פרק א · מנהיגות">
+            <img src="https://i.ytimg.com/vi/nEMCU3u01vc/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
           <div class="ep-body"><span class="tname">פרק א · מנהיגות</span>
-            <p class="tz">„כל עוד תושבי הצפון לא חוזרים — גם אני לא.”</p>
-            <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
-        </a>
-        <a class="ep reveal" style="--i:1" href="#/chapters">
-          <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">ב</span></div>
+            <p class="tz">„כל עוד תושבי הצפון לא חוזרים — גם אני לא.”</p></div>
+        </article>
+        <article class="ep reveal" style="--i:1">
+          <div class="poster film-poster" data-yt="ZAb8lXsBNK4" role="button" tabindex="0" aria-label="נגן את פרק ב · חברוּת">
+            <img src="https://i.ytimg.com/vi/ZAb8lXsBNK4/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
           <div class="ep-body"><span class="tname">פרק ב · חברוּת</span>
-            <p class="tz">„הוא היה הראשון שדפק לי בדלת.”</p>
-            <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
-        </a>
-        <a class="ep reveal" style="--i:2" href="#/chapters">
-          <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">ג</span></div>
+            <p class="tz">„הוא היה הראשון שדפק לי בדלת.”</p></div>
+        </article>
+        <article class="ep reveal" style="--i:2">
+          <div class="poster film-poster" data-yt="x78kau_5BxI" role="button" tabindex="0" aria-label="נגן את פרק ג · ענווה">
+            <img src="https://i.ytimg.com/vi/x78kau_5BxI/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
           <div class="ep-body"><span class="tname">פרק ג · ענווה</span>
-            <p class="tz">„לא להסתנוור מהאורות.”</p>
-            <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
-        </a>
-        <a class="ep reveal" style="--i:3" href="#/chapters">
-          <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">ד</span></div>
+            <p class="tz">„לא להסתנוור מהאורות.”</p></div>
+        </article>
+        <article class="ep reveal" style="--i:3">
+          <div class="poster film-poster" data-yt="t7aIbvlxonM" role="button" tabindex="0" aria-label="נגן את פרק ד · ניצול הזמן">
+            <img src="https://i.ytimg.com/vi/t7aIbvlxonM/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
           <div class="ep-body"><span class="tname">פרק ד · ניצול הזמן</span>
-            <p class="tz">„עושים משהו — עושים עד הסוף.”</p>
-            <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
-        </a>
-        <a class="ep reveal" style="--i:4" href="#/chapters">
-          <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">ה</span></div>
+            <p class="tz">„עושים משהו — עושים עד הסוף.”</p></div>
+        </article>
+        <article class="ep reveal" style="--i:4">
+          <div class="poster film-poster" data-yt="gWNp6ArRyUU" role="button" tabindex="0" aria-label="נגן את פרק ה · התנדבות">
+            <img src="https://i.ytimg.com/vi/gWNp6ArRyUU/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
           <div class="ep-body"><span class="tname">פרק ה · התנדבות</span>
-            <p class="tz">„זה לא פחות חשוב.”</p>
-            <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
-        </a>
-        <a class="ep reveal" style="--i:5" href="#/chapters">
-          <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">ו</span></div>
+            <p class="tz">„זה לא פחות חשוב.”</p></div>
+        </article>
+        <article class="ep reveal" style="--i:5">
+          <div class="poster film-poster" data-yt="VO0bvuVCvLY" role="button" tabindex="0" aria-label="נגן את פרק ו · דבקוּת במטרה">
+            <img src="https://i.ytimg.com/vi/VO0bvuVCvLY/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
           <div class="ep-body"><span class="tname">פרק ו · דבקוּת במטרה</span>
-            <p class="tz">„לפעמים הכל — זה הכל.”</p>
-            <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
-        </a>
-        <a class="ep reveal" style="--i:6" href="#/chapters">
-          <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">ז</span></div>
+            <p class="tz">„לפעמים הכל — זה הכל.”</p></div>
+        </article>
+        <article class="ep reveal" style="--i:6">
+          <div class="poster film-poster" data-yt="1RwQUY8nELk" role="button" tabindex="0" aria-label="נגן את פרק ז · משפחה">
+            <img src="https://i.ytimg.com/vi/1RwQUY8nELk/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
           <div class="ep-body"><span class="tname">פרק ז · משפחה</span>
-            <p class="tz">„לכי לישון, אני אהיה עם הילדים.”</p>
-            <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
-        </a>
-        <a class="ep reveal" style="--i:7" href="#/chapters">
-          <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">ח</span></div>
+            <p class="tz">„לכי לישון, אני אהיה עם הילדים.”</p></div>
+        </article>
+        <article class="ep reveal" style="--i:7">
+          <div class="poster film-poster" data-yt="xqMf4gRHDBM" role="button" tabindex="0" aria-label="נגן את פרק ח · עם ישראל">
+            <img src="https://i.ytimg.com/vi/xqMf4gRHDBM/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          </div>
           <div class="ep-body"><span class="tname">פרק ח · עם ישראל</span>
-            <p class="tz">„להיות עם כל עם ישראל.”</p>
-            <span class="soon-pill"><span class="dot"></span>בקרוב</span></div>
-        </a>
+            <p class="tz">„להיות עם כל עם ישראל.”</p></div>
+        </article>
         <a class="ep reveal" style="--i:8" href="#/chapters">
           <div class="poster"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="epnum">ט</span></div>
           <div class="ep-body"><span class="tname">פרק ט · המשכיוּת</span>
@@ -2713,13 +2736,25 @@
       if(r.top < vh*0.99 && r.bottom > 0){el.classList.add('in');io.unobserve(el);}
     });
   }
+  let revealRoot=null;
   function reveal(root){
+    revealRoot=root;
     root.querySelectorAll('.reveal').forEach(el=>{io.observe(el);});
     // Fix "hidden until scroll": reveal above-the-fold content immediately on route change.
     requestAnimationFrame(()=>showInView(root));
     setTimeout(()=>showInView(root),60);
     setTimeout(()=>showInView(root),260);
   }
+  // Safety net: on scroll/resize, reveal anything now in view — guarantees content shows
+  // even if the IntersectionObserver misses (e.g. throttled/backgrounded).
+  let revTick=false;
+  function onRevScroll(){
+    if(revTick)return; revTick=true;
+    requestAnimationFrame(()=>{revTick=false;if(revealRoot)showInView(revealRoot);});
+    setTimeout(()=>{revTick=false;if(revealRoot)showInView(revealRoot);},120);
+  }
+  window.addEventListener('scroll',onRevScroll,{passive:true});
+  window.addEventListener('resize',onRevScroll,{passive:true});
   // flagship poster → load YouTube iframe on click (dignified: no autoplay sound until asked)
   function loadFilm(box){
     const id=box.dataset.yt; if(!id||box.dataset.loaded) return; box.dataset.loaded='1';
