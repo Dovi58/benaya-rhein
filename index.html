@@ -2549,7 +2549,23 @@
   const tabs=[...document.querySelectorAll('.tab')];
   document.documentElement.classList.add('reveal-ready');
   const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
-  function reveal(root){root.querySelectorAll('.reveal').forEach(el=>{io.observe(el);});}
+  function showInView(root){
+    // Force-show any .reveal already inside (or above) the viewport, so nothing stays
+    // invisible waiting for a scroll. Runs via setTimeout so it fires even in background tabs
+    // (requestAnimationFrame is paused there), and via rAF for the snappiest visible-tab result.
+    const vh=window.innerHeight||document.documentElement.clientHeight;
+    root.querySelectorAll('.reveal:not(.in)').forEach(el=>{
+      const r=el.getBoundingClientRect();
+      if(r.top < vh*0.99 && r.bottom > 0){el.classList.add('in');io.unobserve(el);}
+    });
+  }
+  function reveal(root){
+    root.querySelectorAll('.reveal').forEach(el=>{io.observe(el);});
+    // Fix "hidden until scroll": reveal above-the-fold content immediately on route change.
+    requestAnimationFrame(()=>showInView(root));
+    setTimeout(()=>showInView(root),60);
+    setTimeout(()=>showInView(root),260);
+  }
   // flagship poster → load YouTube iframe on click (dignified: no autoplay sound until asked)
   function loadFilm(box){
     const id=box.dataset.yt; if(!id||box.dataset.loaded) return; box.dataset.loaded='1';
