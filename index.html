@@ -6,7 +6,7 @@
 <title>רב־סרן בְּנָיָה רַיין הי״ד · לחיות כמו בניה</title>
 <meta name="description" content="אתר לזכרו של רב־סרן בניה ריין הי״ד, מפקד „כוח בניה”, שנפל במלחמת לבנון השנייה בעת חילוץ לוחמים תחת אש. חייו, תכונותיו, סרטונים, תמונות ומה שנכתב עליו — במלואו.">
 <link rel="canonical" href="https://benaya-rhein.com/">
-<link rel="preload" as="image" href="assets/smile-turkey.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/cover-galilee.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -200,9 +200,12 @@
   .hero{position:relative;min-height:calc(100vh - 110px);display:flex;align-items:flex-end;overflow:hidden;
     background:var(--paper)}
   .hero .bg{position:absolute;inset:0;z-index:0}
-  .hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(1.02)}
+  .hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:saturate(1.12) contrast(1.12) brightness(.86)}
+  .hero .bg .hs{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+  .hero .bg .hs.on{opacity:1}
+  @media(prefers-reduced-motion:reduce){.hero .bg .hs{transition:none}.hero .bg .hs:not(.on){display:none}}
   .hero .bg::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(0deg,var(--paper) 4%,rgba(244,238,225,.72) 34%,rgba(244,238,225,.10) 66%,rgba(244,238,225,.28) 100%)}
+    background:linear-gradient(0deg,var(--paper) 6%,rgba(244,238,225,.74) 22%,rgba(244,238,225,.06) 50%,rgba(244,238,225,.05) 100%)}
   .hero .bg::before{content:"";position:absolute;inset:0;z-index:1;
     background:linear-gradient(300deg,rgba(51,71,47,.28),transparent 46%)}
   .hero .wrap{position:relative;z-index:2;width:100%;padding-block-end:clamp(40px,8vh,86px)}
@@ -222,6 +225,23 @@
     display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--ink-2);font-size:.72rem;letter-spacing:.22em}
   .scroll-cue .ln{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:cue 2s ease-in-out infinite}
   @keyframes cue{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+  /* ---- hero voice button (tap to hear Benaya) ---- */
+  .hero-voice{margin-block-start:20px}
+  .voice-btn{display:inline-flex;align-items:center;gap:11px;font-family:var(--sans);font-size:.98rem;
+    font-weight:700;color:var(--green);background:rgba(251,247,238,.82);border:1px solid rgba(51,71,47,.32);
+    padding:11px 20px 11px 16px;border-radius:100px;cursor:pointer;backdrop-filter:blur(3px);
+    transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+  .voice-btn:hover{transform:translateY(-1px);box-shadow:0 12px 30px -16px rgba(51,71,47,.6);background:rgba(251,247,238,.95)}
+  .voice-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .voice-btn .vb-ic{width:30px;height:30px;border-radius:50%;background:var(--green);color:var(--paper);
+    display:grid;place-items:center;flex:0 0 auto;position:relative}
+  .voice-btn .vb-ic::before{content:"";display:block;width:0;height:0;
+    border-inline-start:11px solid var(--paper);border-block:7px solid transparent;margin-inline-start:3px}
+  .voice-btn.playing .vb-ic::before{border:0;width:9px;height:10px;margin:0;
+    border-inline-start:3px solid var(--paper);border-inline-end:3px solid var(--paper)}
+  .voice-btn.playing{background:var(--green);color:var(--paper)}
+  .voice-btn.playing .vb-ic{background:var(--paper)}
+  .voice-btn.playing .vb-ic::before{border-inline-start-color:var(--green);border-inline-end-color:var(--green)}
 
   /* ============ voice quote ============ */
   .voice{background:var(--green);color:var(--green-ink);position:relative;overflow:hidden;text-align:center}
@@ -237,6 +257,23 @@
   .intro .lead{font-family:var(--serif);font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:1.4;max-width:26ch;color:var(--green)}
   .intro .lead b{color:var(--gold);font-weight:400}
   .intro .sub{margin-block-start:26px;max-width:62ch;font-size:1.1rem;line-height:1.85;color:var(--ink-2)}
+
+  /* ============ home teasers (short hooks → longer reading) ============ */
+  .teasers{background:var(--paper-2)}
+  .teaser-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-block-start:26px}
+  .teaser{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:22px 22px 18px;text-decoration:none;position:relative;overflow:hidden;
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+  .teaser::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;
+    background:var(--gold);transform:scaleY(0);transform-origin:top;transition:transform .35s var(--ease)}
+  .teaser:hover{transform:translateY(-4px);border-color:rgba(169,129,44,.5);box-shadow:0 18px 42px -24px rgba(51,71,47,.55)}
+  .teaser:hover::before{transform:scaleY(1)}
+  .teaser:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .teaser .tz-eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.14em;color:var(--gold-ink);margin-block-end:11px}
+  .teaser .tz-hook{font-family:var(--serif);font-size:1.12rem;line-height:1.5;color:var(--green);flex:1 1 auto}
+  .teaser .tz-more{margin-block-start:16px;font-size:.84rem;font-weight:700;color:var(--gold-ink)}
+  @media(max-width:900px){.teaser-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.teaser-grid{grid-template-columns:1fr}}
 
   /* ============ home: flagship film band ============ */
   .hero-film{background:var(--night);position:relative}
@@ -638,8 +675,37 @@
   .wall-send:hover{filter:brightness(1.08);transform:translateY(-1px)}
   .wall-send.wa{background:#1f8a54}
   .wall-send.mail{background:var(--green)}
-  .wf-hint{min-height:1.2em;margin-block-start:14px;font-size:.9rem;font-weight:700;color:var(--green)}
+  .wf-hint{min-height:1.2em;margin-block-start:14px;font-size:.92rem;font-weight:700;color:var(--green)}
+  .wf-hint.err{color:#a5391f}
+  .wf-hint.ok{color:#1f7a4d}
   .wf-privacy{margin-block-start:6px;font-size:.8rem;color:var(--ink);opacity:.6}
+  /* accessible form: fieldset + labels + photo upload */
+  .wf-set{border:0;padding:0;margin:0;min-inline-size:0}
+  .wf-set legend{padding:0}
+  .wf-field .req{color:var(--gold-ink);font-weight:700;margin-inline-start:3px}
+  .wf-field .opt{font-weight:400;color:var(--ink);opacity:.55;font-size:.78rem}
+  .wf-help{display:block;font-size:.78rem;color:var(--ink);opacity:.62;margin-block:-2px 7px;font-weight:400;letter-spacing:0}
+  .wf-count{float:inline-end;font-size:.74rem;color:var(--ink);opacity:.5;font-weight:400}
+  input:focus-visible,textarea:focus-visible,.wall-send:focus-visible,.wf-photo-lbl:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+  .wf-field input.wf-photo{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .wf-photo-lbl{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px dashed var(--gold-2);
+    border-radius:10px;padding:13px 16px;cursor:pointer;color:var(--green);font-weight:700;font-size:.92rem;
+    transition:background .2s,border-color .2s}
+  .wf-photo-lbl:hover{background:rgba(169,129,44,.06);border-color:var(--gold)}
+  .wf-photo-lbl .ic{width:26px;height:26px;flex:0 0 auto;color:var(--gold-ink)}
+  .wf-photo-lbl .fn{font-weight:400;color:var(--ink);opacity:.7;font-size:.85rem}
+  .wf-thumb{margin-block-start:12px;display:none}
+  .wf-thumb.on{display:block}
+  .wf-thumb img{max-height:140px;border-radius:10px;border:1px solid var(--line)}
+  .wf-thumb button{margin-inline-start:10px;background:none;border:0;color:#a5391f;font-weight:700;cursor:pointer;font-size:.85rem}
+  .wall-send.send{background:var(--gold);color:var(--night)}
+  .wall-send[aria-busy="true"]{opacity:.7;pointer-events:none}
+  /* live memory cards (submitted by visitors, after approval) */
+  .wall-card.live{border-inline-start-color:var(--green)}
+  .wall-card .wc-photo{margin:0 0 14px;border-radius:9px;overflow:hidden}
+  .wall-card .wc-photo img{display:block;width:100%;height:auto;cursor:zoom-in}
+  .wall-card .wc-text{font-family:var(--serif);font-size:1.06rem;line-height:1.6;color:var(--ink);white-space:pre-wrap}
+  .wall-empty{grid-column:1/-1;color:var(--ink);opacity:.6;font-size:.95rem}
   .wall-voices{margin-block-start:clamp(48px,8vh,80px)}
   .wall-lead{color:var(--ink);opacity:.8;max-width:52ch;margin-block-end:26px}
   .wall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px}
@@ -692,7 +758,12 @@
 
 <section class="page active" id="page-home">
   <section class="hero">
-    <div class="bg" aria-hidden="true"><img src="assets/smile-turkey.jpg" alt="בניה מחייך בטיול בהרים" fetchpriority="high" decoding="async" width="1600" height="900"></div>
+    <div class="bg" id="heroBg" aria-hidden="true">
+      <img class="hs on" src="assets/cover-galilee.jpg" alt="בניה מחייך על רקע נופי הגליל" fetchpriority="high" decoding="async" width="1600" height="900">
+      <img class="hs" src="assets/smile-turkey.jpg" alt="" loading="lazy" decoding="async" width="1600" height="900">
+      <img class="hs" src="assets/officer2.jpg" alt="" loading="lazy" decoding="async" width="1600" height="900">
+      <img class="hs" src="assets/hero-officer.jpg" alt="" loading="lazy" decoding="async" width="1600" height="900">
+    </div>
     <div class="wrap">
       <span class="kicker">כוח בניה · חטיבה 401</span>
       <h1 class="hero-name"><span class="rank">רב־סרן</span>בְּנָיָה רַיין</h1>
@@ -702,6 +773,13 @@
           <div class="d">ט״ז באייר תשל״ט · י״ט באב תשס״ו</div>
           <div class="p">קרני שומרון · 1979–2006</div>
         </div>
+      </div>
+      <div class="hero-voice">
+        <button type="button" class="voice-btn" id="voiceBtn" aria-label="האזינו לקולו של בניה — הקלטה קולית" aria-pressed="false">
+          <span class="vb-ic" id="vbIc" aria-hidden="true"></span>
+          <span class="vb-tx" id="vbTx">האזינו לקולו של בניה</span>
+        </button>
+        <audio id="benayaVoice" src="assets/benaya-voice.m4a" preload="none"></audio>
       </div>
     </div>
     <div class="scroll-cue" aria-hidden="true"><span>הכירו אותו</span><span class="ln"></span></div>
@@ -797,6 +875,35 @@
     <div class="wrap reveal">
       <p class="lead">קודם כול — <b>הוא חי.</b> בשמחה, בענווה, ובנתינה בלי סוף.</p>
       <p class="sub">בניה היה קצין שריון מצטיין, השלישי מבין שמונה ילדים, שכל מי שהכיר אותו זוכר בעיקר את החיוך ואת הלב. כשפרצה מלחמת לבנון השנייה חזר מהחופשה הראשונה בחייו ואמר „אני כאן” — כך קמה „כוח בניה”, שחילצה לוחמים תחת אש עד המשימה האחרונה. בן 27. האתר הזה מבקש לספר לא רק איך נפל — אלא איך חי.</p>
+    </div>
+  </section>
+
+  <section class="band teasers">
+    <div class="wrap">
+      <div class="shead reveal"><span class="num">✦</span><h2>המשיכו להכיר אותו</h2></div>
+      <p class="traits-intro reveal">רגע קצר מכל פרק בחייו — לחצו כדי להמשיך לסיפור המלא.</p>
+      <div class="teaser-grid reveal">
+        <a class="teaser" href="#/life">
+          <span class="tz-eyebrow">חייו</span>
+          <p class="tz-hook">„אני צריך להיות עם כל עם ישראל.” כך הסביר קצין מצטיין מדוע ויתר על סיירת.</p>
+          <span class="tz-more">לקורות חייו ←</span>
+        </a>
+        <a class="teaser" href="#/traits">
+          <span class="tz-eyebrow">התכונות</span>
+          <p class="tz-hook">הוציא את חייליו להתנדב עם ילדים מיוחדים — ועל הצלחותיו לא סיפר לאיש.</p>
+          <span class="tz-more">להיכרות עם מי שהיה ←</span>
+        </a>
+        <a class="teaser" href="#/writings">
+          <span class="tz-eyebrow">מפרי עטו</span>
+          <p class="tz-hook">„המוות הזה הוליד חיים, והחיים האלה הם אני.” — מיומנו במסע לפולין.</p>
+          <span class="tz-more">לדברים שכתב ←</span>
+        </a>
+        <a class="teaser" href="#/crew">
+          <span class="tz-eyebrow">הצוות והצל״ש</span>
+          <p class="tz-hook">„כל עוד תושבי הצפון לא חוזרים — גם אני לא.” כך קמה „כוח בניה”.</p>
+          <span class="tz-more">לסיפור הכוח ←</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -2298,26 +2405,47 @@
   </section>
   <section class="band wall">
     <div class="wrap">
-      <form class="wall-form reveal" onsubmit="return false" aria-label="הוספת זיכרון לקיר">
-        <span class="eyebrow">מוזמנים לכתוב</span>
-        <h2>יש לכם זיכרון על בניה?</h2>
-        <p class="wf-note">כתבו כאן, בחרו איך לשלוח אלינו — ולאחר אישור המשפחה נוסיף אתכם לקיר.</p>
-        <label class="wf-field"><span>השם שלכם</span>
-          <input id="wfName" type="text" autocomplete="name" placeholder="למשל: משפחת לוי / חבר מהיחידה"></label>
-        <label class="wf-field"><span>הזיכרון או הסיפור</span>
-          <textarea id="wfText" rows="5" aria-required="true" aria-describedby="wfHint" placeholder="רגע, משפט, סיפור קטן — כל מילה יקרה לנו."></textarea></label>
-        <div class="wf-actions">
-          
-          <button type="button" class="wall-send mail" onclick="sendWall('mail')">שליחה במייל</button>
-        </div>
-        <p class="wf-hint" id="wfHint" role="status"></p>
-        <p class="wf-privacy">הטופס אינו שומר מידע באתר — הוא רק פותח עבורכם הודעה מוכנה לשליחה, לפי בחירתכם.</p>
+      <form class="wall-form reveal" id="wallForm" onsubmit="return false" aria-labelledby="wfTitle">
+        <fieldset class="wf-set">
+          <legend>
+            <span class="eyebrow">מוזמנים לכתוב</span>
+            <h2 id="wfTitle">יש לכם זיכרון על בניה?</h2>
+            <p class="wf-note">שתפו רגע, סיפור או מילה טובה — ואפשר גם לצרף תמונה. כל זיכרון נבדק לפני פרסום, ואז מתווסף לקיר לתמיד.</p>
+          </legend>
+          <div class="wf-field">
+            <label for="wfName"><span>השם שלכם <span class="opt">(לא חובה)</span></span></label>
+            <span class="wf-help" id="wfNameHelp">אפשר שם פרטי, משפחה, או „חבר מהיחידה”.</span>
+            <input id="wfName" name="name" type="text" autocomplete="name" aria-describedby="wfNameHelp" placeholder="למשל: משפחת לוי / חבר מהיחידה">
+          </div>
+          <div class="wf-field">
+            <label for="wfText"><span>הזיכרון או הסיפור <span class="req" aria-hidden="true">✱</span></span></label>
+            <span class="wf-help" id="wfTextHelp">רגע, משפט, סיפור קטן — כל מילה יקרה לנו. <span class="wf-count" id="wfCount" aria-hidden="true">0 / 1200</span></span>
+            <textarea id="wfText" name="text" rows="6" maxlength="1200" required aria-required="true" aria-describedby="wfTextHelp wfHint" placeholder="כאן כותבים את הזיכרון…"></textarea>
+          </div>
+          <div class="wf-field">
+            <label for="wfPhoto" class="wf-photo-lbl" tabindex="0" role="button">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 16l-5-5L5 19"/></svg>
+              <span>צירוף תמונה <span class="opt">(לא חובה)</span></span>
+              <span class="fn" id="wfPhotoName"></span>
+            </label>
+            <input id="wfPhoto" name="photo" type="file" accept="image/*" class="wf-photo" aria-describedby="wfPhotoHelp">
+            <span class="wf-help" id="wfPhotoHelp">תמונה אחת, עד 6MB. גם התמונות נבדקות לפני פרסום.</span>
+            <div class="wf-thumb" id="wfThumb"><img id="wfThumbImg" src="" alt="תצוגה מקדימה של התמונה שבחרתם"><button type="button" id="wfThumbX">הסרה</button></div>
+          </div>
+          <div class="wf-actions">
+            <button type="submit" class="wall-send send" id="wfSubmit">פרסמו לקיר ←</button>
+            
+            <button type="button" class="wall-send mail" onclick="sendWall('mail')">שליחה במייל</button>
+          </div>
+          <p class="wf-hint" id="wfHint" role="status" aria-live="polite"></p>
+          <p class="wf-privacy">כל זיכרון עובר בדיקה קצרה לפני שהוא מופיע בקיר — כדי לשמור על כבודו של בניה. תודה שאתם חלק מזה.</p>
+        </fieldset>
       </form>
 
       <div class="wall-voices">
-        <div class="shead reveal"><span class="num">✦</span><h2>הקולות הראשונים</h2></div>
-        <p class="wall-lead reveal">הקיר הזה רק נפתח. אלה הקולות הפותחים אותו — ומכאן, הוא שלכם.</p>
-        <div class="wall-grid">
+        <div class="shead reveal"><span class="num">✦</span><h2>מהזיכרונות שלכם</h2></div>
+        <p class="wall-lead reveal">הקיר הזה חי וממשיך לגדול מהזיכרונות שאתם מוסיפים. אלה הקולות הפותחים אותו:</p>
+        <div class="wall-grid" id="wallGrid" aria-live="polite">
     <figure class="wall-card reveal">
       <blockquote class="wc-q">„לתת את הכל — זה לתת את ה-כ-ל.”</blockquote>
       <figcaption class="wc-by"><span class="wc-name">חגית ריין</span><span class="wc-sub">אמו של בניה</span></figcaption>
@@ -2415,7 +2543,7 @@
 
 <footer><div class="foot-main">אתר לזכרו של רב־סרן בְּנָיָה רַיין <b>הי״ד</b> · משפחת ריין, קרני שומרון</div><nav class="foot-links" aria-label="קישורים משפטיים"><a href="#/credits">קרדיטים וזכויות</a><span aria-hidden="true">·</span><a href="#/accessibility">הצהרת נגישות</a><span aria-hidden="true">·</span><a href="#/credits">פרטיות</a></nav><div class="foot-copy">© משפחת ריין · אתר הנצחה פרטי, לא־מסחרי · כל הזכויות על היצירות שמורות ליוצריהן</div></footer>
 <div id="lb" role="dialog" aria-modal="true" aria-label="תצוגת תמונה מוגדלת"><button class="x" aria-label="סגירת התמונה">×</button><img id="lbImg" src="" alt=""></div>
-<script>window.WALL_WA="";window.WALL_MAIL="benayarhein2006@gmail.com";</script>
+<script>window.WALL_WA="";window.WALL_MAIL="benayarhein2006@gmail.com";window.WALL_API="";</script>
 <script>
   const pages=[...document.querySelectorAll('.page')];
   const tabs=[...document.querySelectorAll('.tab')];
@@ -2536,6 +2664,29 @@
     });
   }
 
+  // ---- rotating hero (adult, standing, smiling portraits — slow cross-fade) ----
+  (function(){
+    const bg=document.getElementById('heroBg');if(!bg)return;
+    const slides=[].slice.call(bg.querySelectorAll('.hs'));
+    if(slides.length<2)return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    let i=0;
+    setInterval(()=>{slides[i].classList.remove('on');i=(i+1)%slides.length;slides[i].classList.add('on');},5000);
+  })();
+
+  // ---- tap to hear Benaya's own voice (autoplay-with-sound is blocked, so it's a choice) ----
+  (function(){
+    const b=document.getElementById('voiceBtn'),a=document.getElementById('benayaVoice'),tx=document.getElementById('vbTx');
+    if(!b||!a)return;
+    const idle='האזינו לקולו של בניה',playing='קולו של בניה מתנגן…';
+    b.addEventListener('click',()=>{
+      if(a.paused){a.play().then(()=>{b.classList.add('playing');b.setAttribute('aria-pressed','true');if(tx)tx.textContent=playing;}).catch(()=>{});}
+      else{a.pause();}
+    });
+    a.addEventListener('pause',()=>{b.classList.remove('playing');b.setAttribute('aria-pressed','false');if(tx)tx.textContent=idle;});
+    a.addEventListener('ended',()=>{b.classList.remove('playing');b.setAttribute('aria-pressed','false');if(tx)tx.textContent=idle;});
+  })();
+
   // ---- share the memory (site-wide share; distinct from the memorial-wall channel) ----
   const SHARE_URL='https://benaya-rhein.com/';
   const SHARE_TEXT='לזכרו של רב־סרן בְּנָיָה רַיין הי״ד — „לחיות כמו בניה”';
@@ -2569,12 +2720,95 @@
       if(e.key==='Escape'){lbClose();}
       else if(e.key==='Tab'){e.preventDefault();if(lbX)lbX.focus();}});}
 
-  // ---- memorial wall: compose message, hand off to WhatsApp / e-mail (nothing stored) ----
+  // ---- memorial wall ----
+  const tEl=document.getElementById('wfText'),nEl=document.getElementById('wfName'),hint=document.getElementById('wfHint');
+  const cnt=document.getElementById('wfCount'),pEl=document.getElementById('wfPhoto');
+  const thumb=document.getElementById('wfThumb'),thumbImg=document.getElementById('wfThumbImg');
+  const pName=document.getElementById('wfPhotoName'),form=document.getElementById('wallForm'),submit=document.getElementById('wfSubmit');
+  function setHint(msg,kind){if(!hint)return;hint.textContent=msg||'';hint.className='wf-hint'+(kind?(' '+kind):'');}
+
+  // live char counter
+  if(tEl&&cnt){const upd=()=>{cnt.textContent=tEl.value.length+' / 1200';};tEl.addEventListener('input',upd);upd();}
+
+  // photo pick + preview (client-side size guard)
+  let photoData=null;
+  if(pEl){
+    document.querySelector('.wf-photo-lbl').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pEl.click();}});
+    pEl.addEventListener('change',()=>{
+      const f=pEl.files&&pEl.files[0];photoData=null;
+      if(!f){thumb.classList.remove('on');if(pName)pName.textContent='';return;}
+      if(f.size>12*1024*1024){setHint('התמונה גדולה מדי. בחרו תמונה קטנה יותר.','err');pEl.value='';return;}
+      if(pName)pName.textContent=f.name;
+      const r=new FileReader();
+      r.onload=()=>{
+        const im=new Image();
+        im.onload=()=>{
+          // resize to max 1600px, export as JPEG to keep the upload small
+          const max=1600;let{width:w,height:h}=im;
+          if(w>max||h>max){const s=Math.min(max/w,max/h);w=Math.round(w*s);h=Math.round(h*s);}
+          const c=document.createElement('canvas');c.width=w;c.height=h;
+          c.getContext('2d').drawImage(im,0,0,w,h);
+          try{photoData=c.toDataURL('image/jpeg',0.85);}catch(_){photoData=r.result;}
+          thumbImg.src=photoData;thumb.classList.add('on');
+        };
+        im.onerror=()=>{photoData=r.result;thumbImg.src=r.result;thumb.classList.add('on');};
+        im.src=r.result;
+      };
+      r.readAsDataURL(f);
+    });
+    const tx=document.getElementById('wfThumbX');
+    if(tx)tx.addEventListener('click',()=>{pEl.value='';photoData=null;thumb.classList.remove('on');if(pName)pName.textContent='';});
+  }
+
+  // render one approved memory card
+  function memoryCard(m){
+    const fig=document.createElement('figure');fig.className='wall-card live reveal in';
+    if(m.photo){const ph=document.createElement('div');ph.className='wc-photo';
+      const im=document.createElement('img');im.src=m.photo;im.alt='תמונה שצורפה לזיכרון';im.loading='lazy';
+      im.addEventListener('click',()=>window.lb&&window.lb(im));ph.appendChild(im);fig.appendChild(ph);}
+    const q=document.createElement('blockquote');q.className='wc-text';q.textContent=m.text;fig.appendChild(q);
+    const cap=document.createElement('figcaption');cap.className='wc-by';
+    const nm=document.createElement('span');nm.className='wc-name';nm.textContent=m.name||'ידיד אנונימי';cap.appendChild(nm);
+    fig.appendChild(cap);return fig;
+  }
+  // load approved memories from the backend (prepended before the seed voices)
+  function loadWall(){
+    if(!window.WALL_API)return;
+    const grid=document.getElementById('wallGrid');if(!grid)return;
+    fetch(window.WALL_API+'?action=list',{method:'GET'})
+      .then(r=>r.json())
+      .then(d=>{const items=(d&&d.items)||[];
+        items.forEach(m=>grid.insertBefore(memoryCard(m),grid.firstChild));})
+      .catch(()=>{});
+  }
+  loadWall();
+
+  // submit a memory to the live wall (falls back to e-mail when no backend configured)
+  function submitLive(){
+    const name=(nEl&&nEl.value||'').trim(), text=(tEl&&tEl.value||'').trim();
+    if(!text){setHint('כתבו זיכרון קצר לפני הפרסום.','err');tEl.setAttribute('aria-invalid','true');tEl.focus();return;}
+    tEl.removeAttribute('aria-invalid');
+    if(!window.WALL_API){sendWall('mail');return;}
+    submit.setAttribute('aria-busy','true');setHint('שולח…');
+    const body=new URLSearchParams();body.set('name',name);body.set('text',text);
+    if(photoData)body.set('photo',photoData);
+    fetch(window.WALL_API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:body.toString()})
+      .then(r=>r.json())
+      .then(d=>{
+        submit.removeAttribute('aria-busy');
+        if(d&&d.ok){
+          setHint('תודה מכל הלב! הזיכרון נשלח ויתווסף לקיר לאחר בדיקה קצרה.','ok');
+          form.reset();photoData=null;if(thumb)thumb.classList.remove('on');if(pName)pName.textContent='';if(cnt)cnt.textContent='0 / 1200';
+        }else{setHint('משהו השתבש בשליחה. נסו שוב, או שלחו לנו במייל.','err');}
+      })
+      .catch(()=>{submit.removeAttribute('aria-busy');setHint('לא הצלחנו לשלוח כרגע. אפשר לשלוח לנו גם במייל.','err');});
+  }
+  if(form)form.addEventListener('submit',e=>{e.preventDefault();submitLive();});
+
+  // e-mail / WhatsApp fallback composer (nothing stored) — still available as a choice
   window.sendWall=function(ch){
-    const nEl=document.getElementById('wfName'),tEl=document.getElementById('wfText'),hint=document.getElementById('wfHint');
-    if(!tEl)return;
-    const name=(nEl&&nEl.value||'').trim(), text=(tEl.value||'').trim();
-    if(!text){if(hint)hint.textContent='כתבו זיכרון קצר לפני השליחה.';tEl.setAttribute('aria-invalid','true');tEl.focus();return;}
+    const name=(nEl&&nEl.value||'').trim(), text=(tEl&&tEl.value||'').trim();
+    if(!text){setHint('כתבו זיכרון קצר לפני השליחה.','err');tEl.setAttribute('aria-invalid','true');tEl.focus();return;}
     tEl.removeAttribute('aria-invalid');
     const msg='זיכרון לקיר הזיכרון של בניה ריין הי״ד\nמאת: '+(name||'אנונימי')+'\n\n'+text;
     if(ch==='wa'&&window.WALL_WA){
@@ -2583,7 +2817,7 @@
       const subj=encodeURIComponent('זיכרון לקיר הזיכרון של בניה');
       location.href='mailto:'+window.WALL_MAIL+'?subject='+subj+'&body='+encodeURIComponent(msg);
     }
-    if(hint)hint.textContent='תודה! נפתחה עבורכם הודעה מוכנה לשליחה — שלחו אותה ונוסיף אתכם לקיר לאחר אישור.';
+    setHint('תודה! נפתחה עבורכם הודעה מוכנה לשליחה — שלחו אותה ונוסיף אתכם לקיר לאחר אישור.','ok');
   };
 </script>
 </body>
