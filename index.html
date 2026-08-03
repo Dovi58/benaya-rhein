@@ -820,7 +820,7 @@
           <span class="vb-ic" id="vbIc" aria-hidden="true"></span>
           <span class="vb-tx" id="vbTx">האזינו לקולו של בניה</span>
         </button>
-        <audio id="benayaVoice" src="assets/benaya-voice.m4a" preload="none"></audio>
+        <audio id="benayaVoice" src="assets/benaya-voice.m4a" preload="auto"></audio>
       </div>
     </div>
     <div class="scroll-cue" aria-hidden="true"><span>הכירו אותו</span><span class="ln"></span></div>
@@ -2844,17 +2844,28 @@
     setInterval(()=>{slides[i].classList.remove('on');i=(i+1)%slides.length;slides[i].classList.add('on');},5000);
   })();
 
-  // ---- tap to hear Benaya's own voice (autoplay-with-sound is blocked, so it's a choice) ----
+  // ---- Benaya's own voice: play the moment the page opens ----
+  // Browsers block autoplay-WITH-SOUND until a user gesture, so we try immediately on load;
+  // if the browser blocks it, we start on the visitor's very first interaction (tap/scroll/key).
   (function(){
     const b=document.getElementById('voiceBtn'),a=document.getElementById('benayaVoice'),tx=document.getElementById('vbTx');
-    if(!b||!a)return;
+    if(!a)return;
     const idle='האזינו לקולו של בניה',playing='קולו של בניה מתנגן…';
-    b.addEventListener('click',()=>{
-      if(a.paused){a.play().then(()=>{b.classList.add('playing');b.setAttribute('aria-pressed','true');if(tx)tx.textContent=playing;}).catch(()=>{});}
-      else{a.pause();}
-    });
-    a.addEventListener('pause',()=>{b.classList.remove('playing');b.setAttribute('aria-pressed','false');if(tx)tx.textContent=idle;});
-    a.addEventListener('ended',()=>{b.classList.remove('playing');b.setAttribute('aria-pressed','false');if(tx)tx.textContent=idle;});
+    a.addEventListener('play',()=>{if(b){b.classList.add('playing');b.setAttribute('aria-pressed','true');}if(tx)tx.textContent=playing;});
+    a.addEventListener('pause',()=>{if(b){b.classList.remove('playing');b.setAttribute('aria-pressed','false');}if(tx)tx.textContent=idle;});
+    a.addEventListener('ended',()=>{if(b){b.classList.remove('playing');b.setAttribute('aria-pressed','false');}if(tx)tx.textContent=idle;});
+    const evs=['pointerdown','touchstart','keydown','scroll'];
+    let armed=false;
+    function disarm(){if(!armed)return;armed=false;evs.forEach(ev=>window.removeEventListener(ev,onGesture,true));}
+    function onGesture(e){
+      if(b&&e&&e.target&&e.target.closest&&e.target.closest('#voiceBtn'))return; // let the button own its own clicks
+      disarm();a.play().catch(()=>{});
+    }
+    function arm(){if(armed)return;armed=true;evs.forEach(ev=>window.addEventListener(ev,onGesture,true));}
+    // 1) try to play immediately on page load; if blocked, wait for the first interaction
+    (a.play()||Promise.reject()).catch(()=>arm());
+    // 2) the pill still works as a manual play/pause toggle
+    if(b)b.addEventListener('click',()=>{disarm();if(a.paused)a.play().catch(()=>{});else a.pause();});
   })();
 
   // ---- share the memory (site-wide share; distinct from the memorial-wall channel) ----
