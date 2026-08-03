@@ -167,8 +167,12 @@
   body.menu-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   @media(max-width:820px){
     .nav-burger{display:flex}
+    /* drop backdrop-filter blur on phones: a fixed, blurred header repaints every
+       scroll frame and is the main cause of scroll stutter on mobile. The near-opaque
+       background looks identical without the per-frame cost. */
+    header.nav{background:rgba(244,238,225,.97);backdrop-filter:none}
     .tabs{position:fixed;inset-block-start:var(--navh,58px);inset-inline:0;flex-direction:column;overflow-y:auto;
-      max-height:0;background:rgba(244,238,225,.98);backdrop-filter:blur(14px);
+      max-height:0;background:rgba(244,238,225,.99);backdrop-filter:none;
       padding-inline:0;border-block-start:1px solid var(--line);transition:max-height .32s var(--ease);gap:0}
     body.menu-open .tabs{max-height:80vh;box-shadow:0 24px 40px -24px rgba(20,23,16,.35)}
     .tab{padding:15px 22px;font-size:1.02rem;border-block-end:1px solid var(--line-2);flex:0 0 auto}
@@ -210,8 +214,8 @@
   .phead::after{content:"";display:block;width:54px;height:2px;background:var(--gold);margin:30px auto 0;opacity:.8}
 
   /* ============ HERO ============ */
-  .hero{position:relative;min-height:calc(100vh - 110px);display:flex;align-items:flex-end;overflow:hidden;
-    background:var(--paper)}
+  .hero{position:relative;min-height:calc(100vh - 110px);min-height:calc(100svh - 110px);
+    display:flex;align-items:flex-end;overflow:hidden;background:var(--paper)}
   .hero .bg{position:absolute;inset:0;z-index:0}
   .hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:saturate(1.12) contrast(1.12) brightness(.86)}
   .hero .bg .hs{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
@@ -242,7 +246,7 @@
   .hero-voice{margin-block-start:20px}
   .voice-btn{display:inline-flex;align-items:center;gap:11px;font-family:var(--sans);font-size:.98rem;
     font-weight:700;color:var(--green);background:rgba(251,247,238,.82);border:1px solid rgba(51,71,47,.32);
-    padding:11px 20px 11px 16px;border-radius:100px;cursor:pointer;backdrop-filter:blur(3px);
+    padding:11px 20px 11px 16px;border-radius:100px;cursor:pointer;
     transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
   .voice-btn:hover{transform:translateY(-1px);box-shadow:0 12px 30px -16px rgba(51,71,47,.6);background:rgba(251,247,238,.95)}
   .voice-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -385,8 +389,14 @@
   .hero-film .film-poster:hover .play{box-shadow:0 0 0 14px rgba(228,206,147,.16),0 12px 40px rgba(0,0,0,.45)}
   /* subtle cinema vignette on the deep-night sections */
   .close::after,.hero-film::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
-    background:radial-gradient(120% 90% at 50% 0%,transparent 58%,rgba(0,0,0,.4));mix-blend-mode:multiply}
+    background:radial-gradient(120% 90% at 50% 0%,transparent 58%,rgba(0,0,0,.46))}
   .hero-film .wrap{position:relative;z-index:2}
+  /* once a film is playing, remove decorative overlays/play-button so the native
+     YouTube controls (play·pause·seek·fullscreen·skip) are fully clickable */
+  .film-playing::after,.film-playing::before{content:none!important;display:none!important}
+  .film-playing .play{display:none!important}
+  .film-playing{cursor:default!important}
+  .film-playing iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5}
 
   /* ============ home directory (legacy — unused) ============ */
   .directory{background:var(--paper-2)}
@@ -586,7 +596,7 @@
   @keyframes flame{0%,100%{transform:translateX(50%) scaleY(1) rotate(-1.5deg)}50%{transform:translateX(50%) scaleY(1.1) rotate(1.5deg)}}
   .lamp .glass{position:absolute;inset-block-end:0;inset-inline-start:50%;transform:translateX(50%);width:82px;height:118px;
     background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);
-    border-radius:8px 8px 12px 12px;backdrop-filter:blur(1px)}
+    border-radius:8px 8px 12px 12px}
   .close h2{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);font-weight:400;margin-block-end:18px}
   .close .verse{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--gold-soft);margin-block-end:24px}
   .close .legacy{font-size:1.05rem;line-height:1.85;color:rgba(237,231,214,.82);margin-block-end:34px}
@@ -862,8 +872,8 @@
             <p class="tz">„כל עוד תושבי הצפון לא חוזרים — גם אני לא.”</p></div>
         </article>
         <article class="ep reveal" style="--i:1">
-          <div class="poster film-poster" data-yt="ZAb8lXsBNK4" role="button" tabindex="0" aria-label="נגן את פרק ב · חברוּת">
-            <img src="https://i.ytimg.com/vi/ZAb8lXsBNK4/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+          <div class="poster film-poster" data-yt="Yq0AC-8x5pQ" role="button" tabindex="0" aria-label="נגן את פרק ב · חברוּת">
+            <img src="https://i.ytimg.com/vi/Yq0AC-8x5pQ/hqdefault.jpg" alt="" loading="lazy" decoding="async">
             <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
           </div>
           <div class="ep-body"><span class="tname">פרק ב · חברוּת</span>
@@ -1019,8 +1029,8 @@
       </div>
     </article>
     <article class="ch reveal" style="--i:1">
-      <div class="ch-poster film-poster" data-yt="ZAb8lXsBNK4" role="button" tabindex="0" aria-label="נגן את פרק ב · חברוּת">
-        <img src="https://i.ytimg.com/vi/ZAb8lXsBNK4/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+      <div class="ch-poster film-poster" data-yt="Yq0AC-8x5pQ" role="button" tabindex="0" aria-label="נגן את פרק ב · חברוּת">
+        <img src="https://i.ytimg.com/vi/Yq0AC-8x5pQ/hqdefault.jpg" alt="" loading="lazy" decoding="async">
         <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
       </div>
       <div class="ch-body">
@@ -1338,7 +1348,7 @@
   <section class="band embed-band">
     <div class="wrap reveal">
       <div class="embed-lead"><span class="num">▶</span><div><h3>מידת הענווה</h3><p>בניה בעיני מכריו — על הצניעות שאפיינה אותו.</p></div></div>
-      <div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/EPXlsSqiOJI" title="מידת הענווה" loading="lazy" allowfullscreen></iframe></div>
+      <div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/EPXlsSqiOJI?playsinline=1&rel=0" title="מידת הענווה" loading="lazy" allowfullscreen></iframe></div>
     </div>
   </section>
 </section>
@@ -1374,7 +1384,7 @@
   <section class="band embed-band">
     <div class="wrap reveal">
       <div class="embed-lead"><span class="num">▶</span><div><h3>מכתביו מפולין</h3><p>קטע מיומן מסע הצוערים לפולין, בקולו של בניה.</p></div></div>
-      <div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/JUl1ICbyVLM" title="מכתביו מפולין" loading="lazy" allowfullscreen></iframe></div>
+      <div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/JUl1ICbyVLM?playsinline=1&rel=0" title="מכתביו מפולין" loading="lazy" allowfullscreen></iframe></div>
     </div>
   </section>
 </section>
@@ -1423,7 +1433,7 @@
   <section class="band embed-band">
     <div class="wrap reveal">
       <div class="embed-lead"><span class="num">▶</span><div><h3>טקס הענקת הצל״ש · אלוף פיקוד המרכז</h3><p>הצל״ש הוענק להוריו של בניה, חגית ושמעון.</p></div></div>
-      <div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/OpEKIETsu3M" title="טקס הענקת הצל״ש · אלוף פיקוד המרכז" loading="lazy" allowfullscreen></iframe></div>
+      <div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/OpEKIETsu3M?playsinline=1&rel=0" title="טקס הענקת הצל״ש · אלוף פיקוד המרכז" loading="lazy" allowfullscreen></iframe></div>
     </div>
   </section>
 </section>
@@ -2021,13 +2031,13 @@
   <section class="band embed-band">
     <div class="wrap reveal">
       <div class="embed-lead"><span class="num">▶</span><div><h3>אזכרה תשיעית · דברי חגית, האם</h3><p>חגית ריין באזכרה התשיעית, תשע״ה.</p></div></div>
-      <div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/Nnqg2ODp7qk" title="אזכרה תשיעית · דברי חגית, האם" loading="lazy" allowfullscreen></iframe></div>
+      <div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/Nnqg2ODp7qk?playsinline=1&rel=0" title="אזכרה תשיעית · דברי חגית, האם" loading="lazy" allowfullscreen></iframe></div>
     </div>
   </section>
   <section class="band embed-band">
     <div class="wrap reveal">
       <div class="embed-lead"><span class="num">▶</span><div><h3>אזכרה תשיעית · אלוף גיא צור</h3><p>מפקדו של בניה, בדברים לזכרו.</p></div></div>
-      <div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/u_Da80R-jOc" title="אזכרה תשיעית · אלוף גיא צור" loading="lazy" allowfullscreen></iframe></div>
+      <div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/u_Da80R-jOc?playsinline=1&rel=0" title="אזכרה תשיעית · אלוף גיא צור" loading="lazy" allowfullscreen></iframe></div>
     </div>
   </section>
 </section>
@@ -2183,7 +2193,7 @@
   <section class="band embed-band">
     <div class="wrap reveal">
       <div class="embed-lead"><span class="num">▶</span><div><h3>„הרוגי מלכות” · חנן בן ארי</h3><p>הביצוע המלא — השיר שנכתב לזכרו של בניה.</p></div></div>
-      <div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/v8OZWB_qQPY" title="„הרוגי מלכות” · חנן בן ארי" loading="lazy" allowfullscreen></iframe></div>
+      <div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/v8OZWB_qQPY?playsinline=1&rel=0" title="„הרוגי מלכות” · חנן בן ארי" loading="lazy" allowfullscreen></iframe></div>
     </div>
   </section>
   <section class="band"><div class="wrap"><div class="docs">
@@ -2204,7 +2214,7 @@
   <section class="band embed-band">
     <div class="wrap reveal">
       <div class="embed-lead"><span class="num">▶</span><div><h3>„יהי רצון” · תפילת בניה — יצחק מאיר</h3><p>תפילתו של בניה, שהולחנה ובוצעה בידי יצחק מאיר לזכרו.</p></div></div>
-      <div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/XE8LKM9mYZA" title="„יהי רצון” · תפילת בניה — יצחק מאיר" loading="lazy" allowfullscreen></iframe></div>
+      <div class="embed-frame"><iframe src="https://www.youtube-nocookie.com/embed/XE8LKM9mYZA?playsinline=1&rel=0" title="„יהי רצון” · תפילת בניה — יצחק מאיר" loading="lazy" allowfullscreen></iframe></div>
     </div>
   </section>
   <section class="band"><div class="wrap reveal">
@@ -2218,14 +2228,14 @@
   <section class="band film">
     <div class="wrap reveal">
       <div class="shead"><span class="num">▶</span><h2>הקליפ הראשי</h2></div>
-      <div class="frame film-frame"><iframe src="https://www.youtube-nocookie.com/embed/vTTTitFDnRY" title="ממשיכים לצעוד · הקליפ לזכרו" loading="lazy" allowfullscreen></iframe></div>
+      <div class="frame film-frame"><iframe src="https://www.youtube-nocookie.com/embed/vTTTitFDnRY?playsinline=1&rel=0" title="ממשיכים לצעוד · הקליפ לזכרו" loading="lazy" allowfullscreen></iframe></div>
       <div class="cap"><span>הקליפ הראשי לזכרו של בניה — ממשיכים לצעוד בדרכו.</span><span>ממשיכים לצעוד · הקליפ לזכרו</span></div>
     </div>
   </section>
   <section class="band film">
     <div class="wrap reveal">
       <div class="shead"><span class="num">✦</span><h2>הסרט המלא</h2></div>
-      <div class="frame film-frame"><iframe src="https://www.youtube-nocookie.com/embed/sT0p9HC55LQ" title="סרט לזכרו · ליום השנה הראשון" loading="lazy" allowfullscreen></iframe></div>
+      <div class="frame film-frame"><iframe src="https://www.youtube-nocookie.com/embed/sT0p9HC55LQ?playsinline=1&rel=0" title="סרט לזכרו · ליום השנה הראשון" loading="lazy" allowfullscreen></iframe></div>
       <div class="cap"><span>הסרט המלא — קרוב לחצי שעה של זיכרון, דרך עיני המשפחה, החברים והחיילים.</span><span>סרט לזכרו · ליום השנה הראשון</span></div>
     </div>
   </section>
@@ -2233,13 +2243,13 @@
     <div class="wrap">
       <div class="shead reveal"><span class="num">✦</span><h2>מי היה בניה</h2></div>
       <div class="vids reveal">
-        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/UyiOWRuuZSU" title="„כוחו של יחיד”" loading="lazy" allowfullscreen></iframe></div>
+        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/UyiOWRuuZSU?playsinline=1&rel=0" title="„כוחו של יחיד”" loading="lazy" allowfullscreen></iframe></div>
           <h4>„כוחו של יחיד”</h4><p>על דמותו של רב־סרן בניה ריין הי״ד.</p></div>
-        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/EPXlsSqiOJI" title="מידת הענווה" loading="lazy" allowfullscreen></iframe></div>
+        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/EPXlsSqiOJI?playsinline=1&rel=0" title="מידת הענווה" loading="lazy" allowfullscreen></iframe></div>
           <h4>מידת הענווה</h4><p>בניה בעיני מכריו.</p></div>
-        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/w4rXGlJ8Hkg" title="בניה ריין ב־159 שניות" loading="lazy" allowfullscreen></iframe></div>
+        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/w4rXGlJ8Hkg?playsinline=1&rel=0" title="בניה ריין ב־159 שניות" loading="lazy" allowfullscreen></iframe></div>
           <h4>בניה ריין ב־159 שניות</h4><p>סיפורו בפחות משלוש דקות.</p></div>
-        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/JUl1ICbyVLM" title="מכתביו מפולין" loading="lazy" allowfullscreen></iframe></div>
+        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/JUl1ICbyVLM?playsinline=1&rel=0" title="מכתביו מפולין" loading="lazy" allowfullscreen></iframe></div>
           <h4>מכתביו מפולין</h4><p>קטע מיומן מסע הצוערים לפולין.</p></div>
       </div>
     </div>
@@ -2248,13 +2258,13 @@
     <div class="wrap">
       <div class="shead reveal"><span class="num">✦</span><h2>אזכרות</h2></div>
       <div class="vids reveal">
-        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/wgp3w0XTxDk" title="אזכרה חמישית · תשע״א" loading="lazy" allowfullscreen></iframe></div>
+        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/wgp3w0XTxDk?playsinline=1&rel=0" title="אזכרה חמישית · תשע״א" loading="lazy" allowfullscreen></iframe></div>
           <h4>אזכרה חמישית · תשע״א</h4><p>עצרת הזיכרון לזכרו.</p></div>
-        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/Nnqg2ODp7qk" title="אזכרה תשיעית · דברי חגית האם" loading="lazy" allowfullscreen></iframe></div>
+        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/Nnqg2ODp7qk?playsinline=1&rel=0" title="אזכרה תשיעית · דברי חגית האם" loading="lazy" allowfullscreen></iframe></div>
           <h4>אזכרה תשיעית · דברי חגית האם</h4><p>אמו של בניה, תשע״ה.</p></div>
-        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/u_Da80R-jOc" title="אזכרה תשיעית · אלוף גיא צור" loading="lazy" allowfullscreen></iframe></div>
+        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/u_Da80R-jOc?playsinline=1&rel=0" title="אזכרה תשיעית · אלוף גיא צור" loading="lazy" allowfullscreen></iframe></div>
           <h4>אזכרה תשיעית · אלוף גיא צור</h4><p>מפקדו של בניה.</p></div>
-        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/jcano8PzLzA" title="אזכרה תשיעית · שישי וינוגרד" loading="lazy" allowfullscreen></iframe></div>
+        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/jcano8PzLzA?playsinline=1&rel=0" title="אזכרה תשיעית · שישי וינוגרד" loading="lazy" allowfullscreen></iframe></div>
           <h4>אזכרה תשיעית · שישי וינוגרד</h4><p>חבר מישיבת נתיב מאיר.</p></div>
       </div>
     </div>
@@ -2263,13 +2273,13 @@
     <div class="wrap">
       <div class="shead reveal"><span class="num">✦</span><h2>דברי חגית, האם</h2></div>
       <div class="vids reveal">
-        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/zAUzLhddBM0" title="„אני אמא פראיירית גאה”" loading="lazy" allowfullscreen></iframe></div>
+        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/zAUzLhddBM0?playsinline=1&rel=0" title="„אני אמא פראיירית גאה”" loading="lazy" allowfullscreen></iframe></div>
           <h4>„אני אמא פראיירית גאה”</h4><p>חגית ריין, אמו של בניה.</p></div>
-        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/Onr0Sda-aTs" title="„להיות הורה שכולה”" loading="lazy" allowfullscreen></iframe></div>
+        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/Onr0Sda-aTs?playsinline=1&rel=0" title="„להיות הורה שכולה”" loading="lazy" allowfullscreen></iframe></div>
           <h4>„להיות הורה שכולה”</h4><p>חגית ריין.</p></div>
-        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/5nxsrUBapy8" title="דברים בטקס יום הזיכרון" loading="lazy" allowfullscreen></iframe></div>
+        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/5nxsrUBapy8?playsinline=1&rel=0" title="דברים בטקס יום הזיכרון" loading="lazy" allowfullscreen></iframe></div>
           <h4>דברים בטקס יום הזיכרון</h4><p>חגית ריין, אמו של בניה.</p></div>
-        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/4MKvsSg2Jjg" title="„אמא שכולה יכולה לעשות הכל”" loading="lazy" allowfullscreen></iframe></div>
+        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/4MKvsSg2Jjg?playsinline=1&rel=0" title="„אמא שכולה יכולה לעשות הכל”" loading="lazy" allowfullscreen></iframe></div>
           <h4>„אמא שכולה יכולה לעשות הכל”</h4><p>חגית ריין.</p></div>
       </div>
     </div>
@@ -2278,9 +2288,9 @@
     <div class="wrap">
       <div class="shead reveal"><span class="num">✦</span><h2>הנצחה, צל״ש ושיר</h2></div>
       <div class="vids reveal">
-        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/OpEKIETsu3M" title="הענקת צל״ש אלוף פיקוד המרכז" loading="lazy" allowfullscreen></iframe></div>
+        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/OpEKIETsu3M?playsinline=1&rel=0" title="הענקת צל״ש אלוף פיקוד המרכז" loading="lazy" allowfullscreen></iframe></div>
           <h4>הענקת צל״ש אלוף פיקוד המרכז</h4><p>להוריו של בניה.</p></div>
-        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/v8OZWB_qQPY" title="„הרוגי מלכות” · חנן בן ארי" loading="lazy" allowfullscreen></iframe></div>
+        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/v8OZWB_qQPY?playsinline=1&rel=0" title="„הרוגי מלכות” · חנן בן ארי" loading="lazy" allowfullscreen></iframe></div>
           <h4>„הרוגי מלכות” · חנן בן ארי</h4><p>שיר שנכתב לזכרו של בניה.</p></div>
       </div>
     </div>
@@ -2297,10 +2307,10 @@
     <div class="wrap">
       <div class="gcat-h reveal"><span class="gn">א</span><h2>יַלְדוּת</h2><p>מהילדים הראשונים שנולדו בקרני שומרון.</p></div>
       <div class="grid reveal">
-        <figure><img src="assets/g/childhood/01.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/childhood/02.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/childhood/03.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/childhood/04.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1058" height="1600" src="assets/g/childhood/01.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1112" height="1600" src="assets/g/childhood/02.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1141" height="1600" src="assets/g/childhood/03.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1030" height="1600" src="assets/g/childhood/04.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
       </div>
     </div>
   </section>
@@ -2308,12 +2318,12 @@
     <div class="wrap">
       <div class="gcat-h reveal"><span class="gn">ב</span><h2>נַעַר</h2><p>בית הספר, הישיבה, והחברוּת שנשארה לכל החיים.</p></div>
       <div class="grid reveal">
-        <figure><img src="assets/g/youth/01.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/youth/02.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/youth/03.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/youth/04.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/youth/05.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/youth/06.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1278" src="assets/g/youth/01.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/youth/02.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1034" height="1600" src="assets/g/youth/03.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1083" height="1600" src="assets/g/youth/04.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1177" height="1600" src="assets/g/youth/05.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1106" src="assets/g/youth/06.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
       </div>
     </div>
   </section>
@@ -2321,21 +2331,21 @@
     <div class="wrap">
       <div class="gcat-h reveal"><span class="gn">ג</span><h2>מִשְׁפָּחָה</h2><p>בית מלא — שמונה ילדים, ואחר כך משפחה משלו.</p></div>
       <div class="grid reveal">
-        <figure><img src="assets/g/family/01.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/family/02.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/family/03.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/family/04.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/family/05.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/family/06.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/family/07.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/family/08.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/family/09.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/family/10.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/family/11.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/family/12.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/family/13.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/family/14.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/family/15.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/family/01.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1016" height="1600" src="assets/g/family/02.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1197" height="1600" src="assets/g/family/03.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1197" height="1600" src="assets/g/family/04.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1197" height="1600" src="assets/g/family/05.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1197" height="1600" src="assets/g/family/06.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1197" height="1600" src="assets/g/family/07.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1181" height="1600" src="assets/g/family/08.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/family/09.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/family/10.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1197" height="1600" src="assets/g/family/11.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1197" height="1600" src="assets/g/family/12.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1200" height="1600" src="assets/g/family/13.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1200" height="1600" src="assets/g/family/14.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1200" height="1600" src="assets/g/family/15.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
       </div>
     </div>
   </section>
@@ -2343,42 +2353,42 @@
     <div class="wrap">
       <div class="gcat-h reveal"><span class="gn">ד</span><h2>טִיּוּלִים וַחֲבֵרִים</h2><p>מרתונים, מסעות, וההרים שאהב — עד טורקיה, שבוע לפני.</p></div>
       <div class="grid reveal">
-        <figure><img src="assets/g/trips/01.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/02.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/03.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/04.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/05.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/06.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/07.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/08.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/09.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/10.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/11.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/12.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/13.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/14.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/15.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/16.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/17.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/18.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/19.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/20.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/21.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/22.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/23.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/24.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/25.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/26.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/27.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/28.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/29.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/30.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/31.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/32.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/33.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/34.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/35.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/trips/36.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/trips/01.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/trips/02.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1200" height="1600" src="assets/g/trips/03.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1197" height="1600" src="assets/g/trips/04.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/trips/05.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/trips/06.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/trips/07.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/trips/08.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/trips/09.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/trips/10.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1202" src="assets/g/trips/11.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1199" src="assets/g/trips/12.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1199" src="assets/g/trips/13.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1202" src="assets/g/trips/14.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1202" src="assets/g/trips/15.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1199" src="assets/g/trips/16.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1199" src="assets/g/trips/17.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1202" src="assets/g/trips/18.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1197" height="1600" src="assets/g/trips/19.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/trips/20.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/trips/21.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1197" height="1600" src="assets/g/trips/22.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1197" height="1600" src="assets/g/trips/23.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1197" height="1600" src="assets/g/trips/24.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/trips/25.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/trips/26.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/trips/27.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1197" height="1600" src="assets/g/trips/28.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/trips/29.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/trips/30.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/trips/31.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/trips/32.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/trips/33.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1197" height="1600" src="assets/g/trips/34.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1197" height="1600" src="assets/g/trips/35.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/trips/36.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
       </div>
     </div>
   </section>
@@ -2386,27 +2396,27 @@
     <div class="wrap">
       <div class="gcat-h reveal"><span class="gn">ה</span><h2>אֲקָדֶמְיָה</h2><p>לימודי התואר — בהצטיינות דיקן, לצד השירות.</p></div>
       <div class="grid reveal">
-        <figure><img src="assets/g/academy/01.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/02.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/03.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/04.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/05.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/06.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/07.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/08.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/09.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/10.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/11.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/12.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/13.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/14.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/15.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/16.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/17.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/18.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/19.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/20.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/academy/21.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/01.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/02.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/03.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/04.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/05.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/06.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/07.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/08.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/09.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/10.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/11.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/12.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/13.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/14.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/15.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/16.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/17.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/academy/18.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1064" src="assets/g/academy/19.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="965" src="assets/g/academy/20.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1045" src="assets/g/academy/21.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
       </div>
     </div>
   </section>
@@ -2414,114 +2424,114 @@
     <div class="wrap">
       <div class="gcat-h reveal"><span class="gn">ו</span><h2>צָבָא</h2><p>חיל השריון: מהגיוס, דרך הקצונה, עד הפיקוד.</p></div>
       <div class="grid reveal">
-        <figure><img src="assets/g/army/01.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/02.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/03.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/04.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/05.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/06.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/07.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/08.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/09.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/10.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/100.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/101.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/102.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/103.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/104.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/105.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/106.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/107.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/108.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/109.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/11.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/12.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/13.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/14.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/15.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/16.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/17.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/18.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/19.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/20.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/21.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/22.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/23.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/24.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/25.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/26.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/27.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/28.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/29.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/30.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/31.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/32.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/33.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/34.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/35.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/36.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/37.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/38.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/39.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/40.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/41.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/42.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/43.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/44.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/45.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/46.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/47.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/48.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/49.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/50.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/51.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/52.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/53.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/54.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/55.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/56.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/58.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/59.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/60.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/61.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/62.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/63.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/64.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/65.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/66.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/67.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/68.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/69.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/70.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/71.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/72.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/73.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/74.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/75.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/76.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/77.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/78.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/79.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/80.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/81.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/82.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/83.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/84.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/85.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/86.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/87.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/88.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/89.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/90.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/91.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/92.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/93.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/94.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/95.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/96.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/97.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/98.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/army/99.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/army/01.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/army/02.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/army/03.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/army/04.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/army/05.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/army/06.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/army/07.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1200" height="1600" src="assets/g/army/08.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1200" height="1600" src="assets/g/army/09.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/army/10.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/100.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/101.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/102.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1066" height="1600" src="assets/g/army/103.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/104.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/105.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/106.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/107.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1066" height="1600" src="assets/g/army/108.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1069" src="assets/g/army/109.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1200" height="1600" src="assets/g/army/11.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1445" height="1600" src="assets/g/army/12.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1200" height="1600" src="assets/g/army/13.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="665" height="1600" src="assets/g/army/14.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="851" height="1600" src="assets/g/army/15.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1189" height="1600" src="assets/g/army/16.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/17.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/18.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1232" height="1600" src="assets/g/army/19.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/20.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/21.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/22.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/23.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/24.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1064" src="assets/g/army/25.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/26.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/27.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/28.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/29.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/30.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/31.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/32.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/33.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/34.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/35.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/36.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/37.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/38.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1197" height="1600" src="assets/g/army/39.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/40.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/army/41.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1200" height="1600" src="assets/g/army/42.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/army/43.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1200" src="assets/g/army/44.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1209" src="assets/g/army/45.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1066" height="1600" src="assets/g/army/46.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/47.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1066" height="1600" src="assets/g/army/48.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1066" height="1600" src="assets/g/army/49.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/50.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/51.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/52.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1066" height="1600" src="assets/g/army/53.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/54.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/55.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/56.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/58.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/59.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/60.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/61.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/62.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1066" height="1600" src="assets/g/army/63.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1066" height="1600" src="assets/g/army/64.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/65.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/66.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/67.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1066" height="1600" src="assets/g/army/68.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1066" height="1600" src="assets/g/army/69.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/70.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/71.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1066" height="1600" src="assets/g/army/72.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/73.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/74.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/75.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/76.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/77.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/78.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/79.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1066" height="1600" src="assets/g/army/80.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/81.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/82.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1066" height="1600" src="assets/g/army/83.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/84.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/85.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/86.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/87.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/88.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/89.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1066" height="1600" src="assets/g/army/90.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/91.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/92.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/93.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/94.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/95.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/96.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/97.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/98.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/army/99.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
       </div>
     </div>
   </section>
@@ -2529,25 +2539,25 @@
     <div class="wrap">
       <div class="gcat-h reveal"><span class="gn">ז</span><h2>כּוֹחַ בְּנָיָה</h2><p>מהמלחמה עצמה — הטנק, הזחלים, החילוצים תחת אש.</p></div>
       <div class="grid reveal">
-        <figure><img src="assets/g/war/01.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/02.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/03.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/04.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/05.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/06.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/07.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/08.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/09.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/10.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/11.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/12.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/13.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/14.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/15.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/16.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/17.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/18.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
-        <figure><img src="assets/g/war/19.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/war/01.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/war/02.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/war/03.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/war/04.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/war/05.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/war/06.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/war/07.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/war/08.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/war/09.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/war/10.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/war/11.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/war/12.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/war/13.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="375" src="assets/g/war/14.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="296" src="assets/g/war/15.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/war/16.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/war/17.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/war/18.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1197" src="assets/g/war/19.jpg" alt="" loading="lazy" decoding="async" onclick="lb(this)"></figure>
       </div>
     </div>
   </section>
@@ -2758,7 +2768,17 @@
   // flagship poster → load YouTube iframe on click (dignified: no autoplay sound until asked)
   function loadFilm(box){
     const id=box.dataset.yt; if(!id||box.dataset.loaded) return; box.dataset.loaded='1';
-    box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&autoplay=1" title="הסרט לזכרו" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>';
+    // Force every ancestor .reveal to its revealed state, so the player is never
+    // left invisible or shifted by a pending scroll-reveal transform (this was the
+    // home-page symptom: taps landing on an opacity:0 / translated wrapper).
+    let anc=box;
+    while(anc){ if(anc.classList&&anc.classList.contains('reveal')){anc.classList.add('in');anc.style.opacity='1';anc.style.transform='none';} anc=anc.parentElement; }
+    // .film-playing drops the decorative overlay so YouTube's own controls
+    // (play/pause/seek/fullscreen) are fully clickable. playsinline=1 lets iOS
+    // play inline with controls instead of blocking. autoplay is allowed here
+    // because this runs from the user's tap/click gesture.
+    box.classList.add('film-playing');
+    box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&autoplay=1&playsinline=1&modestbranding=1" title="הסרט לזכרו" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5"></iframe>';
   }
   document.querySelectorAll('.film-poster').forEach(box=>{
     box.addEventListener('click',()=>loadFilm(box));
@@ -2805,7 +2825,10 @@
     const y=el.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0)-off;
     window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
   }
-  let spyIO=null;
+  let spyIO=null,tocPlaceMarker=null;
+  // single persistent resize listener — calls whichever page's marker is current.
+  // (previously buildTOC added a new resize listener on every route change → leak)
+  addEventListener('resize',()=>{if(tocPlaceMarker)tocPlaceMarker();},{passive:true});
   function buildTOC(pageEl){
     if(!tocEl)return;
     if(spyIO){spyIO.disconnect();spyIO=null;}
@@ -2836,7 +2859,7 @@
       marker.style.top=(cur.offsetTop+cur.offsetHeight/2)+'px';marker.classList.add('on');
     }
     list.addEventListener('scroll',placeMarker,{passive:true});
-    addEventListener('resize',placeMarker,{passive:true});
+    tocPlaceMarker=placeMarker;
     spyIO=new IntersectionObserver(es=>{
       es.forEach(e=>{if(e.isIntersecting){
         const id=e.target.id;
