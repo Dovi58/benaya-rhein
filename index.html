@@ -533,6 +533,74 @@
     .hero-row{flex-direction:column;align-items:flex-start}
     .hero .bg img{object-position:22% 26%}
   }
+
+  /* ---- TIMELINE (ציר זמן) ---- */
+  .timeline .tl-rail{position:relative;max-width:760px;margin-inline:auto}
+  .tl-rail::before{content:"";position:absolute;top:8px;bottom:8px;inset-inline-start:9px;width:2px;
+    background:linear-gradient(var(--gold-soft),var(--line) 92%);border-radius:2px}
+  .tl-item{position:relative;padding-inline-start:46px;padding-block-end:clamp(26px,4vh,40px)}
+  .tl-item:last-child{padding-block-end:0}
+  .tl-dot{position:absolute;inset-inline-start:2px;top:7px;width:16px;height:16px;border-radius:50%;
+    background:radial-gradient(circle at 50% 35%,#fff6d8,var(--gold) 60%,#7a5a17);
+    box-shadow:0 0 0 4px var(--paper),0 0 0 5px var(--line)}
+  .tl-card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:clamp(16px,2.4vw,22px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 24px -18px rgba(33,29,21,.4)}
+  .tl-date{display:block;font-size:.76rem;font-weight:700;letter-spacing:.12em;color:var(--gold)}
+  .tl-card h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.2rem,2.6vw,1.5rem);
+    color:var(--green);margin-block:5px 8px;line-height:1.25}
+  .tl-fig{margin:12px 0 6px;overflow:hidden;border-radius:10px}
+  .tl-fig img{display:block;width:100%;height:clamp(160px,26vw,230px);object-fit:cover;
+    box-shadow:0 1px 0 rgba(255,255,255,.4) inset}
+  .tl-card p{color:var(--ink);font-size:.98rem;line-height:1.65}
+  .tl-item.fall .tl-dot{width:20px;height:20px;inset-inline-start:0;top:5px;
+    background:radial-gradient(circle at 50% 35%,#fff0cf,var(--gold-2) 55%,#8a4a1a);
+    box-shadow:0 0 0 4px var(--paper),0 0 18px 3px rgba(169,129,44,.55)}
+  .tl-item.fall .tl-card{background:var(--night);border-color:rgba(228,206,147,.22)}
+  .tl-item.fall .tl-date{color:var(--gold-soft)}
+  .tl-item.fall .tl-card h3{color:var(--night-ink)}
+  .tl-item.fall .tl-card p{color:var(--night-ink);opacity:.9}
+
+  /* ---- WALL (קיר זכרון) ---- */
+  .wall-form{max-width:640px;margin-inline:auto;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:clamp(22px,4vw,40px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 16px 40px -28px rgba(33,29,21,.5)}
+  .wall-form .eyebrow,.wall-cta .eyebrow{display:inline-block;font-size:.74rem;font-weight:700;
+    letter-spacing:.28em;color:var(--gold);margin-block-end:12px}
+  .wall-form h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3.4vw,2.1rem);color:var(--green)}
+  .wf-note{color:var(--ink);opacity:.85;margin-block:8px 20px}
+  .wf-field{display:block;margin-block-end:16px}
+  .wf-field>span{display:block;font-size:.82rem;font-weight:700;letter-spacing:.02em;color:var(--green);margin-block-end:7px}
+  .wf-field input,.wf-field textarea{width:100%;font-family:var(--sans);font-size:1rem;color:var(--ink);
+    background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;line-height:1.6}
+  .wf-field textarea{resize:vertical;min-height:110px}
+  .wf-field input:focus,.wf-field textarea:focus{outline:none;border-color:var(--gold-2);
+    box-shadow:0 0 0 3px rgba(169,129,44,.16)}
+  .wf-actions{display:flex;gap:12px;flex-wrap:wrap;margin-block-start:8px}
+  .wall-send{font-family:var(--sans);font-size:.95rem;font-weight:700;letter-spacing:.01em;color:var(--paper);
+    border:0;border-radius:100px;padding:12px 24px;cursor:pointer;transition:filter .2s var(--ease),transform .2s var(--ease)}
+  .wall-send:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .wall-send.wa{background:#1f8a54}
+  .wall-send.mail{background:var(--green)}
+  .wf-hint{min-height:1.2em;margin-block-start:14px;font-size:.9rem;font-weight:700;color:var(--green)}
+  .wf-privacy{margin-block-start:6px;font-size:.8rem;color:var(--ink);opacity:.6}
+  .wall-voices{margin-block-start:clamp(48px,8vh,80px)}
+  .wall-lead{color:var(--ink);opacity:.8;max-width:52ch;margin-block-end:26px}
+  .wall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px}
+  .wall-card{background:var(--card);border:1px solid var(--line);border-inline-start:3px solid var(--gold);
+    border-radius:12px;padding:22px 24px;margin:0}
+  .wc-q{font-family:var(--serif);font-size:1.14rem;line-height:1.5;color:var(--green)}
+  .wc-by{margin-block-start:14px;line-height:1.4}
+  .wc-name{display:block;font-weight:700;font-size:.9rem;color:var(--ink)}
+  .wc-sub{display:block;font-size:.78rem;color:var(--ink);opacity:.6}
+
+  /* ---- WALL CTA (home) ---- */
+  .wall-cta{background:var(--green);color:var(--green-ink);text-align:center}
+  .wall-cta .eyebrow{color:var(--gold-2)}
+  .wall-cta h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--green-ink)}
+  .wall-cta p{max-width:54ch;margin:16px auto 26px;color:rgba(235,230,213,.86);line-height:1.7}
+  .wall-cta-btn{display:inline-block;background:var(--gold);color:var(--night);font-weight:700;
+    letter-spacing:.02em;text-decoration:none;padding:13px 30px;border-radius:100px;
+    transition:filter .2s var(--ease),transform .2s var(--ease)}
+  .wall-cta-btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
 </style>
 </head>
 <body>
@@ -545,6 +613,7 @@
   <nav class="tabs">
     <a class="tab" data-p="home" href="#/home">בית</a>
     <a class="tab" data-p="life" href="#/life">חייו</a>
+    <a class="tab" data-p="timeline" href="#/timeline">ציר זמן</a>
     <a class="tab" data-p="traits" href="#/traits">התכונות</a>
     <a class="tab" data-p="writings" href="#/writings">מפרי עטו</a>
     <a class="tab" data-p="crew" href="#/crew">הצוות והצל״ש</a>
@@ -555,6 +624,7 @@
     <a class="tab" data-p="videos" href="#/videos">סרטים</a>
     <a class="tab" data-p="gallery" href="#/gallery">גלריה</a>
     <a class="tab" data-p="legacy" href="#/legacy">ממשיכים</a>
+    <a class="tab" data-p="wall" href="#/wall">קיר זכרון</a>
   </nav>
 </header>
 <aside class="toc" id="toc" aria-label="ניווט בתוך העמוד"></aside>
@@ -669,6 +739,15 @@
     </div>
   </section>
 
+  <section class="band wall-cta">
+    <div class="wrap reveal">
+      <span class="eyebrow">קיר הזיכרון</span>
+      <h2>הכרתם את בניה? ספרו לנו</h2>
+      <p>לכל אחד יש רגע, סיפור או מילה טובה על בניה. הקיר הזה נבנה מהזיכרונות שלכם — מוזמנים להוסיף את שלכם, ולעזור לנו להמשיך לספר איך הוא חי.</p>
+      <a class="wall-cta-btn" href="#/wall">להוספת זיכרון לקיר ←</a>
+    </div>
+  </section>
+
   <section class="close" id="page-candle">
     <div class="wrap reveal">
       <div class="lamp" aria-hidden="true"><div class="halo"></div><div class="flame"></div><div class="glass"></div></div>
@@ -723,6 +802,136 @@
       <h2>מהנקודה הזו יצא כוח בניה</h2>
       <p>מול החרמון והגולן ניצב מצפה הנושא את שמו. מהמקום הזה ממש יצא „כוח בניה” למשימות החילוץ בלבנון. בניה טמון באדמת הארץ שאהב ללא פשרות — בקרני שומרון, מעל נחל קנה.</p>
       <p class="foot">„עוצמתו לא תאפשר לכבות את נר ישראל.” — מדברי המשפחה</p>
+    </div>
+  </section>
+</section>
+
+
+<section class="page" id="page-timeline">
+  <section class="band phead">
+    <div class="wrap reveal"><span class="kicker">מקרני שומרון ועד היום</span><h1>ציר זמן</h1><p>הרגעים שעיצבו את מי שהיה, ואת מה שנשאר ממנו — עשרים ושבע שנים של חיים, ועשרים שנה של זיכרון.</p></div>
+  </section>
+  <section class="band timeline">
+    <div class="wrap">
+      <div class="tl-rail">
+    <div class="tl-item reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <div class="tl-card">
+        <span class="tl-date">ט״ז באייר תשל״ט · 1979</span>
+        <h3>לידה בקרני שומרון</h3>
+        <figure class="tl-fig"><img src="assets/joy-child.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>בנם השלישי של שמעון וחגית ריין, אחד משמונה — מהילדים הראשונים שנולדו ביישוב הצעיר.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <div class="tl-card">
+        <span class="tl-date">שנות הנעורים</span>
+        <h3>לימוד, וכבר אז — נתינה</h3>
+        <figure class="tl-fig"><img src="assets/friends-cave.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>בית הספר „משואה”, ישיבת „נתיב מאיר” בירושלים ו„תורת החיים” בנווה־דקלים. עוד כנער התנדב עם ילדים חולי סרטן ועם עולים חדשים.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <div class="tl-card">
+        <span class="tl-date">מרץ 1999</span>
+        <h3>גיוס לחיל השריון</h3>
+        
+        <p>כשיכול היה ללכת ליחידה מובחרת, בחר דווקא בשריון — „אני צריך להיות עם כל עם ישראל.”</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <div class="tl-card">
+        <span class="tl-date">קורס קצינים</span>
+        <h3>חניך מצטיין</h3>
+        <figure class="tl-fig"><img src="assets/portrait.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>סיים את קורס הקצינים כחניך מצטיין; שימש מדריך פלוגה, קצין אימונים גדודי ומ״פ בגדוד „שלח”, חטיבה 401. על הצטיינותו לא סיפר לאיש.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <div class="tl-card">
+        <span class="tl-date">סיוון תש״ס · יוני 2000</span>
+        <h3>מסע לפולין</h3>
+        
+        <p>במסע צוערי הקצונה כתב ביומנו את המילים שנעשו לקולו: „אני יודע שהמוות הזה הוליד חיים, והחיים האלה הם אני.”</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <div class="tl-card">
+        <span class="tl-date">לימודים אקדמיים</span>
+        <h3>מצטיין הדיקן</h3>
+        
+        <p>סיים תואר באוניברסיטה בהצטיינות הדיקן, והוביל את פלוגת הטירונים שלו למקום הראשון — הכול בשקט, בלי להסתנוור מהאורות.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <div class="tl-card">
+        <span class="tl-date">קיץ 2006 · טורקיה</span>
+        <h3>הטיול האחרון</h3>
+        <figure class="tl-fig"><img src="assets/smile-turkey.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>שבוע לפני המלחמה יצא לטייל עם חברים בהרי טורקיה. את החיוך הזה — כך זוכרים אותו כולם.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <div class="tl-card">
+        <span class="tl-date">יולי 2006</span>
+        <h3>„אני כאן”</h3>
+        
+        <p>בפרוץ מלחמת לבנון השנייה היה בחופשה הראשונה שלקח מאז גיוסו. הוא התייצב מיד: „כל עוד תושבי הצפון לא חוזרים לביתם — גם אני לא חוזר.”</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <div class="tl-card">
+        <span class="tl-date">אב תשס״ו</span>
+        <h3>הקמת „כוח בניה”</h3>
+        <figure class="tl-fig"><img src="assets/tank-road.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <p>הקים על דעת עצמו כוח אספקה וחילוץ. נכנס תחת אש שוב ושוב, למעלה משבוע, וחילץ עשרות לוחמים ולוחמי הנדסה משטח האויב.</p>
+      </div>
+    </div>
+    <div class="tl-item fall reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <div class="tl-card">
+        <span class="tl-date">י״ט באב תשס״ו · 12.8.2006</span>
+        <h3>המשימה האחרונה</h3>
+        
+        <p>במשימת חילוץ טנק שנותר בשטח נפגע הכוח מטיל נ״ט. ארבעת לוחמי „כוח בניה” נפלו. בן 27 היה במותו.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <div class="tl-card">
+        <span class="tl-date">לאחר הנפילה</span>
+        <h3>רב־סרן · צל״ש</h3>
+        
+        <p>הועלה לדרגת רב־סרן ועוטר בצל״ש אלוף פיקוד המרכז. נטמן באדמת קרני שומרון, מעל נחל קנה שאהב לטייל בו.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <div class="tl-card">
+        <span class="tl-date">תשס״ז ואילך</span>
+        <h3>המורשת נבנית</h3>
+        
+        <p>מרוץ בניה השנתי, מצפה בניה באצבע הגליל, ספר תורה, „קרן רעים”, נטיעות בני עקיבא, וספר „קחי אותי איתך”.</p>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <div class="tl-card">
+        <span class="tl-date">תשפ״ו · 2026</span>
+        <h3>עשרים שנה</h3>
+        
+        <p>שני עשורים חלפו, ובניה ממשיך לחיות — במשפחה, בחברים, בחיילים שנלחמים בטנק שלו, ובכל מי שלומד ממנו לתת עוד קצת מעצמו.</p>
+      </div>
+    </div>
+      </div>
     </div>
   </section>
 </section>
@@ -2013,6 +2222,51 @@
 </section>
 
 
+<section class="page" id="page-wall">
+  <section class="band phead">
+    <div class="wrap reveal"><span class="kicker">קיר הזיכרון</span><h1>קיר זכרון</h1><p>לכל אחד יש רגע, סיפור או מילה טובה על בניה. הקיר הזה נבנה מהזיכרונות שלכם.</p></div>
+  </section>
+  <section class="band wall">
+    <div class="wrap">
+      <form class="wall-form reveal" onsubmit="return false" aria-label="הוספת זיכרון לקיר">
+        <span class="eyebrow">מוזמנים לכתוב</span>
+        <h2>יש לכם זיכרון על בניה?</h2>
+        <p class="wf-note">כתבו כאן, בחרו איך לשלוח אלינו — ולאחר אישור המשפחה נוסיף אתכם לקיר.</p>
+        <label class="wf-field"><span>השם שלכם</span>
+          <input id="wfName" type="text" autocomplete="name" placeholder="למשל: משפחת לוי / חבר מהיחידה"></label>
+        <label class="wf-field"><span>הזיכרון או הסיפור</span>
+          <textarea id="wfText" rows="5" placeholder="רגע, משפט, סיפור קטן — כל מילה יקרה לנו."></textarea></label>
+        <div class="wf-actions">
+          
+          <button type="button" class="wall-send mail" onclick="sendWall('mail')">שליחה במייל</button>
+        </div>
+        <p class="wf-hint" id="wfHint" role="status"></p>
+        <p class="wf-privacy">הטופס אינו שומר מידע באתר — הוא רק פותח עבורכם הודעה מוכנה לשליחה, לפי בחירתכם.</p>
+      </form>
+
+      <div class="wall-voices">
+        <div class="shead reveal"><span class="num">✦</span><h2>הקולות הראשונים</h2></div>
+        <p class="wall-lead reveal">הקיר הזה רק נפתח. אלה הקולות הפותחים אותו — ומכאן, הוא שלכם.</p>
+        <div class="wall-grid">
+    <figure class="wall-card reveal">
+      <blockquote class="wc-q">„לתת את הכל — זה לתת את ה-כ-ל.”</blockquote>
+      <figcaption class="wc-by"><span class="wc-name">חגית ריין</span><span class="wc-sub">אמו של בניה</span></figcaption>
+    </figure>
+    <figure class="wall-card reveal">
+      <blockquote class="wc-q">„עוצמתו לא תאפשר לכבות את נר ישראל.”</blockquote>
+      <figcaption class="wc-by"><span class="wc-name">מדברי המשפחה</span></figcaption>
+    </figure>
+    <figure class="wall-card reveal">
+      <blockquote class="wc-q">„המוות הזה הוליד חיים, והחיים האלה הם אני.”</blockquote>
+      <figcaption class="wc-by"><span class="wc-name">בניה ריין הי״ד</span><span class="wc-sub">מיומנו · מסע פולין, תש״ס</span></figcaption>
+    </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+
 <section class="page" id="page-accessibility">
   <section class="band phead">
     <div class="wrap reveal"><span class="kicker">מחויבות לכלל הגולשים</span><h1>הצהרת נגישות</h1><p>אנו מאמינים שכל אדם זכאי לחלוק כבוד לזכרו של בניה — ללא תלות ביכולותיו או באמצעי הגלישה שלו.</p></div>
@@ -2073,7 +2327,7 @@
       <header class="doc-h"><h3>פרטיות</h3><span class="role">המידע שלכם</span></header>
       <p>האתר הזה שומר על פרטיותכם באופן מלא:</p>
       <ul>
-        <li><b>איננו אוספים שום מידע אישי.</b> אין באתר טפסים, הרשמה או איסוף פרטים.</li>
+        <li><b>איננו אוספים ואיננו שומרים שום מידע אישי.</b> טופס „קיר הזיכרון” אינו נשמר באתר — בלחיצה הוא רק פותח עבורכם הודעת וואטסאפ או דוא״ל מוכנה, שאתם בוחרים אם לשלוח.</li>
         <li><b>אין עוגיות (cookies) ואין מעקב.</b> אין באתר כלי אנליטיקה או פרסום מצד שלישי.</li>
         <li>מונה „הדלקת הנרות” נשמר מקומית בדפדפן שלכם בלבד (localStorage), ואינו נשלח לשום מקום.</li>
         <li>סרטוני יוטיוב נטענים רק כשאתם בוחרים ללחוץ עליהם, ובמצב פרטיות מוגבר.</li>
@@ -2090,6 +2344,7 @@
 </main>
 <footer><div class="foot-main">אתר לזכרו של רב־סרן בְּנָיָה רַיין <b>הי״ד</b> · משפחת ריין, קרני שומרון</div><nav class="foot-links" aria-label="קישורים משפטיים"><a href="#/credits">קרדיטים וזכויות</a><span aria-hidden="true">·</span><a href="#/accessibility">הצהרת נגישות</a><span aria-hidden="true">·</span><a href="#/credits">פרטיות</a></nav><div class="foot-copy">© משפחת ריין · אתר הנצחה פרטי, לא־מסחרי · כל הזכויות על היצירות שמורות ליוצריהן</div></footer>
 <div id="lb"><button class="x" aria-label="סגור">×</button><img id="lbImg" src="" alt=""></div>
+<script>window.WALL_WA="";window.WALL_MAIL="benayarhein2006@gmail.com";</script>
 <script>
   const pages=[...document.querySelectorAll('.page')];
   const tabs=[...document.querySelectorAll('.tab')];
@@ -2119,7 +2374,7 @@
 
   // ---- in-page section navigator (jump within a chapter) ----
   const tocEl=document.getElementById('toc');
-  const TOC_SEL='.grp-l, .doc-h h3, .pen .ttl, .tname, .gcat-h h2, .shead h2, .embed-lead h3, .legacy-s .it h4, .life .card h4';
+  const TOC_SEL='.grp-l, .doc-h h3, .pen .ttl, .tname, .gcat-h h2, .shead h2, .embed-lead h3, .legacy-s .it h4, .life .card h4, .tl-card h3, .wall-card .wc-name';
   const isGroup=n=>n.matches('.grp-l')||n.matches('.shead h2');
   function scrollToEl(el){
     const navb=document.querySelector('.nav');
@@ -2197,6 +2452,22 @@
   window.lb=function(img){lbImg.src=img.src;lbEl.classList.add('on');};
   if(lbEl){lbEl.addEventListener('click',()=>lbEl.classList.remove('on'));
     addEventListener('keydown',e=>{if(e.key==='Escape')lbEl.classList.remove('on');});}
+
+  // ---- memorial wall: compose message, hand off to WhatsApp / e-mail (nothing stored) ----
+  window.sendWall=function(ch){
+    const nEl=document.getElementById('wfName'),tEl=document.getElementById('wfText'),hint=document.getElementById('wfHint');
+    if(!tEl)return;
+    const name=(nEl&&nEl.value||'').trim(), text=(tEl.value||'').trim();
+    if(!text){if(hint)hint.textContent='כתבו זיכרון קצר לפני השליחה.';tEl.focus();return;}
+    const msg='זיכרון לקיר הזיכרון של בניה ריין הי״ד\nמאת: '+(name||'אנונימי')+'\n\n'+text;
+    if(ch==='wa'&&window.WALL_WA){
+      window.open('https://wa.me/'+window.WALL_WA+'?text='+encodeURIComponent(msg),'_blank','noopener');
+    }else{
+      const subj=encodeURIComponent('זיכרון לקיר הזיכרון של בניה');
+      location.href='mailto:'+window.WALL_MAIL+'?subject='+subj+'&body='+encodeURIComponent(msg);
+    }
+    if(hint)hint.textContent='תודה! נפתחה עבורכם הודעה מוכנה לשליחה — שלחו אותה ונוסיף אתכם לקיר לאחר אישור.';
+  };
 </script>
 </body>
 </html>
