@@ -806,30 +806,86 @@
     letter-spacing:.02em;text-decoration:none;padding:13px 30px;border-radius:100px;
     transition:filter .2s var(--ease),transform .2s var(--ease)}
   .wall-cta-btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+
+  /* ===== SKETCH additions: brand link · grouped-nav dropdowns · chapter carousel ===== */
+  header.nav{z-index:70}
+  a.brand{text-decoration:none;color:inherit;cursor:pointer}
+  a.brand:hover b{filter:brightness(1.12)}
+  .tab-group{position:relative;display:flex;align-items:center}
+  .tab-parent{background:none;border:0;font:inherit;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .tab-parent:hover{color:var(--ink)}
+  .tab-parent .caret{font-size:.72em;opacity:.65;transition:transform .2s}
+  .tab-group.open .tab-parent .caret{transform:rotate(180deg)}
+  .tab-parent.on{color:var(--green);font-weight:700}
+  .tab-menu{position:absolute;inset-block-start:calc(100% + 4px);inset-inline-end:0;min-width:196px;
+    background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 26px 54px -26px rgba(20,23,16,.45);padding:8px;display:none;flex-direction:column;gap:2px;z-index:60}
+  .tab-group.open .tab-menu{display:flex}
+  .tab-sub{white-space:nowrap;color:var(--ink-2);text-decoration:none;font-size:.92rem;padding:10px 15px;border-radius:8px;transition:.18s}
+  .tab-sub:hover{background:var(--paper-2);color:var(--green)}
+  .tab-sub.on{color:var(--green);font-weight:700;background:rgba(51,71,47,.06)}
+  @media(min-width:821px){.tabs{overflow:visible}.tab-group:hover .tab-menu{display:flex}.tab-group:hover .caret{transform:rotate(180deg)}}
+  @media(max-width:820px){
+    .tab-group{flex-direction:column;align-items:stretch}
+    .tab-parent{justify-content:space-between;padding:15px 22px;font-size:1.02rem;border-block-end:1px solid var(--line-2)}
+    .tab-menu{position:static;display:none;border:0;box-shadow:none;border-radius:0;padding:0;min-width:0;background:var(--paper-2)}
+    .tab-group.open .tab-menu{display:flex}
+    .tab-sub{padding:13px 40px;font-size:.98rem;border-block-end:1px solid var(--line-2)}
+  }
+  /* home: nine-chapter carousel */
+  .chapter-carousel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding-block:6px 16px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--gold-soft) transparent}
+  .chapter-carousel::-webkit-scrollbar{height:8px}
+  .chapter-carousel::-webkit-scrollbar-track{background:transparent}
+  .chapter-carousel::-webkit-scrollbar-thumb{background:var(--gold-soft);border-radius:5px}
+  .chapter-carousel .ep{flex:0 0 clamp(230px,72vw,272px);scroll-snap-align:start}
+  html.reveal-ready .chapter-carousel .ep.reveal{opacity:1;transform:none}
+  .carousel-hint{margin-block-start:6px;font-size:.82rem;color:var(--ink-2);opacity:.7;text-align:center}
+  @media(min-width:821px){.carousel-hint{display:none}}
+  /* ===== editorial typography pass (עימוד): lead-in · drop cap · hierarchy · rhythm ===== */
+  .doc p{line-height:1.95}
+  .doc > p:first-of-type{font-size:1.3rem;line-height:1.74;color:var(--ink)}
+  .doc > p:first-of-type::first-letter{float:right;font-family:var(--serif);font-weight:400;font-size:3.1em;
+    line-height:.78;color:var(--green);margin-inline-start:.02em;margin-inline-end:.12em;margin-block-start:.04em}
+  .doc-h h3{font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.16}
+  .doc-h .role{margin-block-start:10px;letter-spacing:.18em}
+  /* a touch more air + presence for the lead paragraphs site-wide */
+  .sub{line-height:1.9}
+  .lead{letter-spacing:-.004em}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">דלגו לתוכן הראשי</a>
 <header class="nav">
   <div class="nav-top">
-    <div class="brand"><span class="fl" aria-hidden="true"></span>בְּנָיָה רַיין <b>הי״ד</b></div>
+    <a href="#/home" class="brand" data-p="home" aria-label="בְּנָיָה רַיין הי״ד — לדף הבית"><span class="fl" aria-hidden="true"></span>בְּנָיָה רַיין <b>הי״ד</b></a>
     <a href="#/candle" class="nav-candle">✦ נר לזכרו</a>
     <button class="nav-burger" id="navBurger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="navTabs"><span></span><span></span><span></span></button>
   </div>
   <nav class="tabs" id="navTabs" aria-label="ניווט ראשי">
     <a class="tab" data-p="home" href="#/home">בית</a>
     <a class="tab tab-feature" data-p="chapters" href="#/chapters">הפרקים</a>
-    <a class="tab" data-p="life" href="#/life">חייו</a>
-    <a class="tab" data-p="timeline" href="#/timeline">ציר זמן</a>
-    <a class="tab" data-p="traits" href="#/traits">התכונות</a>
-    <a class="tab" data-p="writings" href="#/writings">מפרי עטו</a>
-    <a class="tab" data-p="crew" href="#/crew">הצוות והצל״ש</a>
-    <a class="tab" data-p="eulogies" href="#/eulogies">הספדים</a>
-    <a class="tab" data-p="annual" href="#/annual">אזכרות</a>
-    <a class="tab" data-p="letters" href="#/letters">מכתבים</a>
-    <a class="tab" data-p="songs" href="#/songs">השיר</a>
+    <div class="tab-group">
+      <button class="tab tab-parent" type="button" aria-expanded="false" aria-haspopup="true">חייו<span class="caret" aria-hidden="true">▾</span></button>
+      <div class="tab-menu" role="menu">
+        <a class="tab-sub" data-p="life" href="#/life" role="menuitem">חייו</a>
+        <a class="tab-sub" data-p="timeline" href="#/timeline" role="menuitem">ציר זמן</a>
+        <a class="tab-sub" data-p="traits" href="#/traits" role="menuitem">התכונות</a>
+        <a class="tab-sub" data-p="crew" href="#/crew" role="menuitem">הצוות והצל״ש</a>
+      </div>
+    </div>
     <a class="tab" data-p="videos" href="#/videos">סרטים</a>
     <a class="tab" data-p="gallery" href="#/gallery">גלריה</a>
+    <div class="tab-group">
+      <button class="tab tab-parent" type="button" aria-expanded="false" aria-haspopup="true">לזכרו<span class="caret" aria-hidden="true">▾</span></button>
+      <div class="tab-menu" role="menu">
+        <a class="tab-sub" data-p="eulogies" href="#/eulogies" role="menuitem">הספדים</a>
+        <a class="tab-sub" data-p="annual" href="#/annual" role="menuitem">אזכרות</a>
+        <a class="tab-sub" data-p="songs" href="#/songs" role="menuitem">השיר</a>
+        <a class="tab-sub" data-p="letters" href="#/letters" role="menuitem">מכתבים</a>
+        <a class="tab-sub" data-p="writings" href="#/writings" role="menuitem">מפרי עטו</a>
+      </div>
+    </div>
     <a class="tab" data-p="legacy" href="#/legacy">ממשיכים</a>
     <a class="tab tab-accent" data-p="wall" href="#/wall">קיר הזיכרון</a>
   </nav>
@@ -883,11 +939,18 @@
     </div>
   </section>
 
+  <section class="band intro">
+    <div class="wrap reveal">
+      <p class="lead">קודם כול — <b>הוא חי.</b> בשמחה, בענווה, ובנתינה בלי סוף.</p>
+      <p class="sub">בניה היה קצין שריון מצטיין, השלישי מבין שמונה ילדים, שכל מי שהכיר אותו זוכר בעיקר את החיוך ואת הלב. כשפרצה מלחמת לבנון השנייה חזר מהחופשה הראשונה בחייו ואמר „אני כאן” — כך קמה „כוח בניה”, שחילצה לוחמים תחת אש עד המשימה האחרונה. בן 27. האתר הזה מבקש לספר לא רק איך נפל — אלא איך חי.</p>
+    </div>
+  </section>
+
   <section class="band series">
     <div class="wrap">
-      <div class="shead reveal"><span class="num">✦</span><h2>הסדרה · תשעה פרקים על מי שהוא היה</h2></div>
-      <p class="traits-intro reveal">תשעה פרקים קצרים, כל אחד על תכונה אחת שאפיינה את בניה — דרך רגע אמיתי מחייו. עולים בקרוב.</p>
-      <div class="series-grid reveal">
+      <div class="shead reveal"><span class="num">✦</span><h2>הסרט · ותשעת הפרקים</h2></div>
+      <p class="traits-intro reveal">תשעה סרטונים קצרים — כל אחד על תכונה שאפיינה את בניה. גללו לצפייה, או עברו אל כל הסרטונים.</p>
+      <div class="chapter-carousel reveal" id="chapCarousel">
         <article class="ep reveal" style="--i:0">
           <div class="poster film-poster" data-yt="nEMCU3u01vc" role="button" tabindex="0" aria-label="נגן את פרק א · מנהיגות">
             <img src="https://i.ytimg.com/vi/nEMCU3u01vc/hqdefault.jpg" alt="" loading="lazy" decoding="async">
@@ -921,8 +984,8 @@
             <p class="tz">„עושים משהו — עושים עד הסוף.”</p></div>
         </article>
         <article class="ep reveal" style="--i:4">
-          <div class="poster film-poster" data-yt="gWNp6ArRyUU" role="button" tabindex="0" aria-label="נגן את פרק ה · התנדבות">
-            <img src="https://i.ytimg.com/vi/gWNp6ArRyUU/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+          <div class="poster film-poster" data-yt="5hSkmn21imE" role="button" tabindex="0" aria-label="נגן את פרק ה · התנדבות">
+            <img src="https://i.ytimg.com/vi/5hSkmn21imE/hqdefault.jpg" alt="" loading="lazy" decoding="async">
             <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
           </div>
           <div class="ep-body"><span class="tname">פרק ה · התנדבות</span>
@@ -945,8 +1008,8 @@
             <p class="tz">„לכי לישון, אני אהיה עם הילדים.”</p></div>
         </article>
         <article class="ep reveal" style="--i:7">
-          <div class="poster film-poster" data-yt="xqMf4gRHDBM" role="button" tabindex="0" aria-label="נגן את פרק ח · עם ישראל">
-            <img src="https://i.ytimg.com/vi/xqMf4gRHDBM/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+          <div class="poster film-poster" data-yt="WgeWsnYI2NE" role="button" tabindex="0" aria-label="נגן את פרק ח · עם ישראל">
+            <img src="https://i.ytimg.com/vi/WgeWsnYI2NE/hqdefault.jpg" alt="" loading="lazy" decoding="async">
             <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
           </div>
           <div class="ep-body"><span class="tname">פרק ח · עם ישראל</span>
@@ -968,13 +1031,6 @@
       <span class="eyebrow">בכתב ידו · מסע פולין</span>
       <blockquote>אני יודע שהמוות הזה הוליד חיים, <span class="hl">והחיים האלה הם אני</span>. מי ייתן ויהיה בי הכוח לעמוד בהן.</blockquote>
       <cite>מיומנו של בניה · מסע צוערי הקצונה לפולין · <b>תש״ס, 2000</b></cite>
-    </div>
-  </section>
-
-  <section class="band intro">
-    <div class="wrap reveal">
-      <p class="lead">קודם כול — <b>הוא חי.</b> בשמחה, בענווה, ובנתינה בלי סוף.</p>
-      <p class="sub">בניה היה קצין שריון מצטיין, השלישי מבין שמונה ילדים, שכל מי שהכיר אותו זוכר בעיקר את החיוך ואת הלב. כשפרצה מלחמת לבנון השנייה חזר מהחופשה הראשונה בחייו ואמר „אני כאן” — כך קמה „כוח בניה”, שחילצה לוחמים תחת אש עד המשימה האחרונה. בן 27. האתר הזה מבקש לספר לא רק איך נפל — אלא איך חי.</p>
     </div>
   </section>
 
@@ -1091,15 +1147,15 @@
       </div>
     </article>
     <article class="ch reveal" style="--i:4">
-      <div class="ch-poster film-poster" data-yt="gWNp6ArRyUU" role="button" tabindex="0" aria-label="נגן את פרק ה · התנדבות">
-        <img src="https://i.ytimg.com/vi/gWNp6ArRyUU/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+      <div class="ch-poster film-poster" data-yt="5hSkmn21imE" role="button" tabindex="0" aria-label="נגן את פרק ה · התנדבות">
+        <img src="https://i.ytimg.com/vi/5hSkmn21imE/hqdefault.jpg" alt="" loading="lazy" decoding="async">
         <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
       </div>
       <div class="ch-body">
         <span class="ch-kicker">פרק ה</span>
         <h3 class="ch-title">התנדבות</h3>
         <p class="ch-sub">„זה לא פחות חשוב.”</p>
-        <a class="dl-btn" href="https://drive.google.com/file/d/1iHEKiAifM91vRLAdwcG9Eye4PJUQNnG9/view" target="_blank" rel="noopener" aria-label="הורדת הסרטון המלא"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M5 20h14"/></svg></span>הורדת הסרטון</a>
+        <a class="dl-btn" href="https://drive.google.com/file/d/1MwKXrQ4cczddyBmbP868hqdpUGYtzftT/view" target="_blank" rel="noopener" aria-label="הורדת הסרטון המלא"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M5 20h14"/></svg></span>הורדת הסרטון</a>
       </div>
     </article>
     <article class="ch reveal" style="--i:5">
@@ -1127,15 +1183,15 @@
       </div>
     </article>
     <article class="ch reveal" style="--i:7">
-      <div class="ch-poster film-poster" data-yt="xqMf4gRHDBM" role="button" tabindex="0" aria-label="נגן את פרק ח · עם ישראל">
-        <img src="https://i.ytimg.com/vi/xqMf4gRHDBM/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+      <div class="ch-poster film-poster" data-yt="WgeWsnYI2NE" role="button" tabindex="0" aria-label="נגן את פרק ח · עם ישראל">
+        <img src="https://i.ytimg.com/vi/WgeWsnYI2NE/hqdefault.jpg" alt="" loading="lazy" decoding="async">
         <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
       </div>
       <div class="ch-body">
         <span class="ch-kicker">פרק ח</span>
         <h3 class="ch-title">עם ישראל</h3>
         <p class="ch-sub">„להיות עם כל עם ישראל.”</p>
-        <a class="dl-btn" href="https://drive.google.com/file/d/1YJBe1Sb1Zep-nwPfrFV5xAWB_fEeJLqV/view" target="_blank" rel="noopener" aria-label="הורדת הסרטון המלא"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M5 20h14"/></svg></span>הורדת הסרטון</a>
+        <a class="dl-btn" href="https://drive.google.com/file/d/1KGI2_7Qv18Oy0IZklU5FJ7t19tOx0s3c/view" target="_blank" rel="noopener" aria-label="הורדת הסרטון המלא"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M5 20h14"/></svg></span>הורדת הסרטון</a>
       </div>
     </article>
     <article class="ch reveal" style="--i:8">
@@ -2352,7 +2408,9 @@
 
 <section class="page" id="page-gallery">
   <section class="band phead">
-    <div class="wrap reveal"><span class="kicker">רגעים של חיים</span><h1>גלריה</h1><p>מאות רגעים, מסודרים לפי תקופות. לחצו על תמונה כדי להגדיל.</p></div>
+    <div class="wrap reveal"><span class="kicker">רגעים של חיים</span><h1>גלריה</h1><p>מאות רגעים, מסודרים לפי תקופות. לחצו על תמונה כדי להגדיל.</p>
+      <a class="dl-btn" href="https://drive.google.com/drive/folders/1itu2c7lgwmeLOplGytpcDzsqSITtKhzB" target="_blank" rel="noopener" aria-label="הורדת כל התמונות מגוגל דרייב"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M5 20h14"/></svg></span>הורדת כל התמונות</a>
+    </div>
   </section>
   <section class="band gallery">
   <section class="band gcat">
@@ -2613,6 +2671,28 @@
       </div>
     </div>
   </section>
+  <section class="band gcat">
+    <div class="wrap">
+      <div class="gcat-h reveal"><span class="gn">ח</span><h2>מֵעִזְבוֹנוֹ</h2><p>החפצים האישיים שחזרו מן הקרב — ספר התהילים והתפילין, המדים והדרגות, והפריטים שנותרו.</p></div>
+      <div class="grid reveal">
+        <figure><img width="1600" height="1066" src="assets/g/legacy/01.jpg" alt="רב־סרן בניה ריין ז״ל" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/legacy/02.jpg" alt="לוחית הנצחה — נשקו האישי" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/legacy/03.jpg" alt="הנשק האישי" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/legacy/04.jpg" alt="מדי הקצונה עם הדרגה" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/legacy/05.jpg" alt="סמלי היחידה, העיטורים והדרגות" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/legacy/06.jpg" alt="עיטור" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/legacy/07.jpg" alt="ספר התהילים האישי — מן הקרב" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/legacy/08.jpg" alt="דפים חרוכים מספריו" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/legacy/09.jpg" alt="מימייה, נרתיק תפילין ומכשיר קשר" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/legacy/10.jpg" alt="נרתיק מכשיר הקשר" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/legacy/11.jpg" alt="נרתיק המצלמה" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/legacy/12.jpg" alt="מצלמתו האישית" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1066" height="1600" src="assets/g/legacy/13.jpg" alt="מימיית שדה" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/legacy/14.jpg" alt="פתק בכתב ידו" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+        <figure><img width="1600" height="1066" src="assets/g/legacy/15.jpg" alt="המשפחה עוברת על עזבונו" loading="lazy" decoding="async" onclick="lb(this)"></figure>
+      </div>
+    </div>
+  </section>
   </section>
 </section>
 
@@ -2785,7 +2865,7 @@
 <script>window.WALL_WA="";window.WALL_MAIL="benayarhein2006@gmail.com";window.WALL_API="https://script.google.com/macros/s/AKfycbxNPHFYap-3Gl6f57tKY4SE9OeuoyadfwYQH41M0Yu9Ix9pcC0OcFl_5QbuXZ-zflbI/exec";</script>
 <script>
   const pages=[...document.querySelectorAll('.page')];
-  const tabs=[...document.querySelectorAll('.tab')];
+  const tabs=[...document.querySelectorAll('.tab,.tab-sub')];
   document.documentElement.classList.add('reveal-ready');
   const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
   function showInView(root){
@@ -3140,6 +3220,33 @@
     }
     setHint('תודה! נפתחה עבורכם הודעה מוכנה לשליחה — שלחו אותה ונוסיף אתכם לקיר לאחר אישור.','ok');
   };
+</script>
+<script>
+(function(){
+  var groups=[].slice.call(document.querySelectorAll('.tab-group'));
+  function closeAll(){groups.forEach(function(g){g.classList.remove('open');var b=g.querySelector('.tab-parent');if(b)b.setAttribute('aria-expanded','false');});}
+  groups.forEach(function(g){
+    var btn=g.querySelector('.tab-parent');
+    btn.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var wasOpen=g.classList.contains('open');
+      closeAll();
+      if(!wasOpen){g.classList.add('open');btn.setAttribute('aria-expanded','true');}
+    });
+  });
+  document.addEventListener('click',closeAll);
+  addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+  // highlight the parent tab whenever one of its children is the active route
+  function syncParents(){
+    groups.forEach(function(g){
+      var on=!!g.querySelector('.tab-sub.on');
+      g.querySelector('.tab-parent').classList.toggle('on',on);
+    });
+    closeAll();
+  }
+  addEventListener('hashchange',function(){setTimeout(syncParents,0);});
+  setTimeout(syncParents,30);
+})();
 </script>
 </body>
 </html>
