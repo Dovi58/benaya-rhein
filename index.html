@@ -378,6 +378,19 @@
   .ch-kicker{display:block;font-size:.72rem;font-weight:700;letter-spacing:.16em;color:var(--gold-ink);margin-block-end:8px}
   .ch-title{font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--green);margin-block-end:8px}
   .ch-sub{font-family:var(--serif);font-size:1.06rem;line-height:1.5;color:var(--ink)}
+  /* download-the-original-video button (links to Google Drive source file) */
+  .dl-btn{display:inline-flex;align-items:center;gap:7px;margin-block-start:16px;font-family:var(--sans);
+    font-size:.82rem;font-weight:700;letter-spacing:.02em;color:var(--gold-ink);text-decoration:none;
+    border:1px solid rgba(169,129,44,.5);border-radius:100px;padding:8px 16px;transition:.25s;
+    background:rgba(169,129,44,.06)}
+  .dl-btn:hover{background:var(--gold);color:var(--night);border-color:var(--gold)}
+  .dl-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .dl-btn svg{width:15px;height:15px;flex:none}
+  .dl-btn--soon{color:var(--ink-2);border-color:var(--line);background:none;cursor:not-allowed;opacity:.6}
+  .dl-btn--soon:hover{background:none;color:var(--ink-2);border-color:var(--line)}
+  /* light variant for the dark flagship-film section */
+  .hero-film .dl-btn{color:var(--gold-soft);border-color:rgba(228,206,147,.5);background:rgba(228,206,147,.08)}
+  .hero-film .dl-btn:hover{background:var(--gold-soft);color:var(--night);border-color:var(--gold-soft)}
   @media(max-width:900px){.ch-grid{grid-template-columns:repeat(2,1fr);gap:20px}}
   @media(max-width:560px){.ch-grid{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:reduce){.ch,.ch:hover{transition:none;transform:none}}
@@ -855,6 +868,7 @@
         <span class="hf-badge">הקליפ הראשי · לחצו לצפייה</span>
       </div>
       <div class="cap"><span>הקליפ הראשי לזכרו של בניה — ממשיכים לצעוד בדרכו.</span><span>ממשיכים לצעוד · הקליפ לזכרו</span></div>
+      <a class="dl-btn" href="https://drive.google.com/file/d/1dHQuvX40dYx3_ncvJFWeK-kh6_uOwb1h/view" target="_blank" rel="noopener" aria-label="הורדת הקליפ המלא"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M5 20h14"/></svg></span>הורדת הקליפ</a>
     </div>
   </section>
 
@@ -1026,6 +1040,7 @@
         <span class="ch-kicker">פרק א</span>
         <h3 class="ch-title">מנהיגות</h3>
         <p class="ch-sub">„כל עוד תושבי הצפון לא חוזרים — גם אני לא.”</p>
+        <a class="dl-btn" href="https://drive.google.com/file/d/1wjbXjtoCgLC2MIEUjfpIPPrYiNB3-yWx/view" target="_blank" rel="noopener" aria-label="הורדת הסרטון המלא"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M5 20h14"/></svg></span>הורדת הסרטון</a>
       </div>
     </article>
     <article class="ch reveal" style="--i:1">
@@ -1037,6 +1052,7 @@
         <span class="ch-kicker">פרק ב</span>
         <h3 class="ch-title">חברוּת</h3>
         <p class="ch-sub">„הוא היה הראשון שדפק לי בדלת.”</p>
+        <a class="dl-btn" href="https://drive.google.com/file/d/1b8NgvB6guzVrLx_5Xvztft8qhfcI2fqu/view" target="_blank" rel="noopener" aria-label="הורדת הסרטון המלא"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M5 20h14"/></svg></span>הורדת הסרטון</a>
       </div>
     </article>
     <article class="ch reveal" style="--i:2">
@@ -1048,6 +1064,7 @@
         <span class="ch-kicker">פרק ג</span>
         <h3 class="ch-title">ענווה</h3>
         <p class="ch-sub">„לא להסתנוור מהאורות.”</p>
+        <a class="dl-btn" href="https://drive.google.com/file/d/1OoDDiueXOHWM8Ga0KhQBBpupZlkppG5k/view" target="_blank" rel="noopener" aria-label="הורדת הסרטון המלא"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M5 20h14"/></svg></span>הורדת הסרטון</a>
       </div>
     </article>
     <article class="ch reveal" style="--i:3">
@@ -1059,6 +1076,7 @@
         <span class="ch-kicker">פרק ד</span>
         <h3 class="ch-title">ניצול הזמן</h3>
         <p class="ch-sub">„עושים משהו — עושים עד הסוף.”</p>
+        <a class="dl-btn" href="https://drive.google.com/file/d/1CmKJt0_kXElQ9rfFONjk1Lymbz4HZvqZ/view" target="_blank" rel="noopener" aria-label="הורדת הסרטון המלא"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M5 20h14"/></svg></span>הורדת הסרטון</a>
       </div>
     </article>
     <article class="ch reveal" style="--i:4">
@@ -1070,6 +1088,7 @@
         <span class="ch-kicker">פרק ה</span>
         <h3 class="ch-title">התנדבות</h3>
         <p class="ch-sub">„זה לא פחות חשוב.”</p>
+        <a class="dl-btn" href="https://drive.google.com/file/d/1iHEKiAifM91vRLAdwcG9Eye4PJUQNnG9/view" target="_blank" rel="noopener" aria-label="הורדת הסרטון המלא"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M5 20h14"/></svg></span>הורדת הסרטון</a>
       </div>
     </article>
     <article class="ch reveal" style="--i:5">
@@ -1081,6 +1100,7 @@
         <span class="ch-kicker">פרק ו</span>
         <h3 class="ch-title">דבקוּת במטרה</h3>
         <p class="ch-sub">„לפעמים הכל — זה הכל.”</p>
+        <a class="dl-btn" href="https://drive.google.com/file/d/1qpqZ6hfPHGaRsZQz0pUoMSi9i-OHDXLR/view" target="_blank" rel="noopener" aria-label="הורדת הסרטון המלא"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M5 20h14"/></svg></span>הורדת הסרטון</a>
       </div>
     </article>
     <article class="ch reveal" style="--i:6">
@@ -1092,6 +1112,7 @@
         <span class="ch-kicker">פרק ז</span>
         <h3 class="ch-title">משפחה</h3>
         <p class="ch-sub">„לכי לישון, אני אהיה עם הילדים.”</p>
+        <a class="dl-btn" href="https://drive.google.com/file/d/1ebERZLLQjZB0fZ-XHCmlkyzMxj2XZsLd/view" target="_blank" rel="noopener" aria-label="הורדת הסרטון המלא"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M5 20h14"/></svg></span>הורדת הסרטון</a>
       </div>
     </article>
     <article class="ch reveal" style="--i:7">
@@ -1103,6 +1124,7 @@
         <span class="ch-kicker">פרק ח</span>
         <h3 class="ch-title">עם ישראל</h3>
         <p class="ch-sub">„להיות עם כל עם ישראל.”</p>
+        <a class="dl-btn" href="https://drive.google.com/file/d/1YJBe1Sb1Zep-nwPfrFV5xAWB_fEeJLqV/view" target="_blank" rel="noopener" aria-label="הורדת הסרטון המלא"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M5 20h14"/></svg></span>הורדת הסרטון</a>
       </div>
     </article>
     <article class="ch reveal" style="--i:8">
@@ -1114,6 +1136,7 @@
         <span class="ch-kicker">פרק ט</span>
         <h3 class="ch-title">המשכיוּת</h3>
         <p class="ch-sub">„החיים האלה — הם אני.”</p>
+        <span class="dl-btn dl-btn--soon" aria-disabled="true"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M5 20h14"/></svg></span>הורדה · בקרוב</span>
       </div>
     </article>
       </div>
@@ -2242,6 +2265,7 @@
       <div class="shead"><span class="num">▶</span><h2>הקליפ הראשי</h2></div>
       <div class="frame film-frame"><iframe src="https://www.youtube-nocookie.com/embed/vTTTitFDnRY?playsinline=1&rel=0" title="ממשיכים לצעוד · הקליפ לזכרו" loading="lazy" allowfullscreen></iframe></div>
       <div class="cap"><span>הקליפ הראשי לזכרו של בניה — ממשיכים לצעוד בדרכו.</span><span>ממשיכים לצעוד · הקליפ לזכרו</span></div>
+      <a class="dl-btn" href="https://drive.google.com/file/d/1dHQuvX40dYx3_ncvJFWeK-kh6_uOwb1h/view" target="_blank" rel="noopener" aria-label="הורדת הקליפ המלא"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M5 20h14"/></svg></span>הורדת הקליפ</a>
     </div>
   </section>
   <section class="band film">
