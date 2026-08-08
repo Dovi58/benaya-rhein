@@ -391,6 +391,13 @@
   /* light variant for the dark flagship-film section */
   .hero-film .dl-btn{color:var(--gold-soft);border-color:rgba(228,206,147,.5);background:rgba(228,206,147,.08)}
   .hero-film .dl-btn:hover{background:var(--gold-soft);color:var(--night);border-color:var(--gold-soft)}
+  /* jump-to-chapters call-to-action */
+  .chapters-cta{text-align:center;margin-block-start:34px}
+  .cta-jump{display:inline-flex;align-items:center;gap:9px;font-family:var(--sans);font-size:.98rem;font-weight:700;
+    color:var(--green-ink);background:var(--green);text-decoration:none;padding:13px 28px;border-radius:100px;
+    transition:transform .25s var(--ease),background .25s,box-shadow .25s;box-shadow:0 12px 28px -14px rgba(51,71,47,.6)}
+  .cta-jump:hover{background:var(--night-2);transform:translateY(-2px);box-shadow:0 16px 34px -14px rgba(51,71,47,.7)}
+  .cta-jump:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   @media(max-width:900px){.ch-grid{grid-template-columns:repeat(2,1fr);gap:20px}}
   @media(max-width:560px){.ch-grid{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:reduce){.ch,.ch:hover{transition:none;transform:none}}
@@ -519,14 +526,18 @@
   .gcat-h .gn{font-family:var(--serif);font-size:1.5rem;color:var(--gold);line-height:1}
   .gcat-h h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3.4vw,2.2rem);color:var(--ink);margin:0}
   .gcat-h p{color:var(--ink-2);font-size:.98rem;margin:0;flex:1;min-width:200px}
-  .gallery .grid{columns:4;column-gap:12px}
-  .gallery figure{break-inside:avoid;margin:0 0 12px;border-radius:5px;overflow:hidden;border:1px solid var(--line);
-    background:var(--card);cursor:zoom-in}
-  .gallery img{width:100%;display:block;transition:transform .9s cubic-bezier(.16,1,.3,1),filter .5s;filter:saturate(.98)}
+  /* justified rows — every row is the same height and fills edge-to-edge (like a curated
+     contact sheet). justifyGrid() in JS sets the exact per-row height; the CSS height below
+     is the graceful fallback (uniform-height, centered rows) if JS doesn't run. */
+  .gallery .grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-start}
+  .gallery figure{margin:0;height:230px;flex:0 0 auto;border-radius:5px;overflow:hidden;
+    border:1px solid var(--line);background:var(--card);cursor:zoom-in}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .9s cubic-bezier(.16,1,.3,1),filter .5s;filter:saturate(.98)}
   .gallery figure:hover img{transform:scale(1.05);filter:saturate(1.08)}
-  @media(max-width:1100px){.gallery .grid{columns:3}}
-  @media(max-width:760px){.gallery .grid{columns:2}}
-  @media(max-width:440px){.gallery .grid{columns:2}}
+  @media(max-width:1100px){.gallery figure{height:200px}}
+  @media(max-width:760px){.gallery figure{height:165px}}
+  @media(max-width:440px){.gallery figure{height:140px}}
   /* lightbox */
   #lb{position:fixed;inset:0;z-index:200;background:rgba(20,23,16,.94);display:none;
     align-items:center;justify-content:center;cursor:zoom-out;padding:24px}
@@ -2268,11 +2279,16 @@
       <a class="dl-btn" href="https://drive.google.com/file/d/1dHQuvX40dYx3_ncvJFWeK-kh6_uOwb1h/view" target="_blank" rel="noopener" aria-label="הורדת הקליפ המלא"><span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M5 20h14"/></svg></span>הורדת הקליפ</a>
     </div>
   </section>
-  <section class="band film">
-    <div class="wrap reveal">
-      <div class="shead"><span class="num">✦</span><h2>הסרט המלא</h2></div>
-      <div class="frame film-frame"><iframe src="https://www.youtube-nocookie.com/embed/sT0p9HC55LQ?playsinline=1&rel=0" title="סרט לזכרו · ליום השנה הראשון" loading="lazy" allowfullscreen></iframe></div>
-      <div class="cap"><span>הסרט המלא — קרוב לחצי שעה של זיכרון, דרך עיני המשפחה, החברים והחיילים.</span><span>סרט לזכרו · ליום השנה הראשון</span></div>
+  <section class="band more">
+    <div class="wrap">
+      <div class="shead reveal"><span class="num">✦</span><h2>אזכרה · עשרים שנה</h2></div>
+      <div class="vids reveal">
+        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/AinZeS6VqGk?playsinline=1&rel=0" title="אזכרה עשרים שנה · פאנל שיח לזכרו" loading="lazy" allowfullscreen></iframe></div>
+          <h4>אזכרה עשרים שנה · פאנל שיח</h4><p>פאנל לזכרו, במלאת עשרים שנה לנפילתו.</p></div>
+        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/UlthWI9yg7w?playsinline=1&rel=0" title="אזכרה עשרים שנה · דברי חגית האם" loading="lazy" allowfullscreen></iframe></div>
+          <h4>אזכרה עשרים שנה · דברי חגית האם</h4><p>דברי אמו של בניה, במלאת עשרים שנה.</p></div>
+      </div>
+      <div class="chapters-cta reveal"><a class="cta-jump" href="#/chapters">לצפייה בתשעת הפרקים · „מי היה בניה” <span aria-hidden="true">←</span></a></div>
     </div>
   </section>
   <section class="band more">
@@ -2302,10 +2318,6 @@
           <h4>אזכרה תשיעית · אלוף גיא צור</h4><p>מפקדו של בניה.</p></div>
         <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/jcano8PzLzA?playsinline=1&rel=0" title="אזכרה תשיעית · שישי וינוגרד" loading="lazy" allowfullscreen></iframe></div>
           <h4>אזכרה תשיעית · שישי וינוגרד</h4><p>חבר מישיבת נתיב מאיר.</p></div>
-        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/AinZeS6VqGk?playsinline=1&rel=0" title="אזכרה עשרים שנה · פאנל שיח לזכרו" loading="lazy" allowfullscreen></iframe></div>
-          <h4>אזכרה עשרים שנה · פאנל שיח</h4><p>פאנל לזכרו, במלאת עשרים שנה.</p></div>
-        <div class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/UlthWI9yg7w?playsinline=1&rel=0" title="אזכרה עשרים שנה · דברי חגית האם" loading="lazy" allowfullscreen></iframe></div>
-          <h4>אזכרה עשרים שנה · דברי חגית האם</h4><p>אמו של בניה, עשרים שנה.</p></div>
       </div>
     </div>
   </section>
@@ -2832,6 +2844,7 @@
     pages.forEach(p=>p.classList.toggle('active',p.id===target));
     tabs.forEach(t=>t.classList.toggle('on',t.dataset.p===tabkey));
     const el=document.getElementById(target); if(el){reveal(el);buildTOC(el);}
+    if(target==='page-gallery'&&window.justifyAll){requestAnimationFrame(window.justifyAll);setTimeout(window.justifyAll,80);}
     // ---- a11y: update title, announce route, move focus to heading ----
     let label='';
     tabs.forEach(t=>{if(t.dataset.p===tabkey)label=(t.textContent||'').trim();});
@@ -2986,6 +2999,35 @@
   function lbClose(){if(!lbEl)return;lbEl.classList.remove('on');
     if(lbReturn&&lbReturn.focus){try{lbReturn.focus();}catch(e){}}lbReturn=null;}
   window.lb=lbOpen;
+
+  // ---- justified gallery: lay each row out to a common height that fills the width ----
+  // Uses the width/height baked into every <img> (no waiting for image load). Full rows are
+  // scaled to fill edge-to-edge with NO cropping (aspect ratio preserved); a short final row
+  // keeps a natural height so a lone photo never blows up. Falls back to the CSS uniform
+  // height if this never runs.
+  function galTargetH(){const w=window.innerWidth;return w<=440?140:w<=760?165:w<=1100?200:230;}
+  function justifyGrid(grid){
+    const W=grid.clientWidth; if(!W) return;           // hidden page → skip
+    const gap=10, target=galTargetH();
+    const figs=[...grid.children];
+    figs.forEach(f=>{ if(!f.dataset.r){ const im=f.querySelector('img'); if(!im){f.dataset.r='1';return;}
+      const rw=+im.getAttribute('width'), rh=+im.getAttribute('height');
+      f.dataset.r=(rw&&rh)?(rw/rh).toFixed(4):'1'; }});
+    let row=[], sumR=0;
+    const flush=(row,sumR,isLast)=>{ const avail=W-gap*(row.length-1);
+      let h=avail/sumR; if(isLast&&h>target*1.18) h=target;
+      row.forEach(f=>{ f.style.height=h+'px'; f.style.width=((+f.dataset.r)*h)+'px'; }); };
+    figs.forEach(f=>{ row.push(f); sumR+=(+f.dataset.r);
+      const avail=W-gap*(row.length-1);
+      if(avail/sumR<=target){ flush(row,sumR,false); row=[]; sumR=0; } });
+    if(row.length) flush(row,sumR,true);
+  }
+  function justifyAll(){ document.querySelectorAll('#page-gallery .gallery .grid').forEach(justifyGrid); }
+  window.justifyAll=justifyAll;
+  let galTick=false;
+  window.addEventListener('resize',()=>{ if(galTick)return; galTick=true;
+    requestAnimationFrame(()=>{ galTick=false; justifyAll(); }); },{passive:true});
+
   // make every lb opener keyboard-operable
   document.querySelectorAll('[onclick^="lb("]').forEach(o=>{
     if(!o.hasAttribute('tabindex'))o.setAttribute('tabindex','0');
